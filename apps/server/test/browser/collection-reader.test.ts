@@ -138,6 +138,37 @@ test('page through owned cards across unmounted chunks, restore the last print a
   await page.locator('.home-layout').waitFor();
 });
 
+test('closing the loupe and reader before the first popstate never reopens the reader', async (t) => {
+  const { page, ctx, userUin } = await setupPlayer(t, '连续返回');
+  const card = ctx.seed.cards[0]!;
+  await ctx.mintCopies(userUin, card.id, 1);
+  await enterGame(page);
+  await nav(page, tr('nav.collection')).click();
+  await tile(page, card.id).click();
+  await button(page, tr('print.zoom')).click();
+  const loupe = page.locator('.print-loupe:modal');
+  const reader = page.locator('.collection-dialog:modal');
+  const reopened = await loupe.evaluateHandle((zoom) => {
+    const archive = document.querySelector<HTMLDialogElement>('.collection-dialog:modal')!;
+    const opens: string[] = [];
+    new MutationObserver((records) => {
+      if (records.some((record) => record.oldValue === null)) opens.push('reader');
+    }).observe(archive, { attributeFilter: ['open'], attributeOldValue: true });
+    // Both cancel events must land in the same task, before history moves.
+    (zoom as HTMLDialogElement).requestClose();
+    archive.requestClose();
+    return opens;
+  });
+  await page.waitForFunction(() => history.state?.hifuuTab === 'collection' && !history.state.hifuuReader);
+  await reader.waitFor({ state: 'hidden' });
+  assert.deepEqual(await reopened.jsonValue(), []);
+  await page.goForward();
+  await reader.waitFor();
+  assert.equal(await loupe.count(), 0);
+  await page.goForward();
+  await loupe.waitFor();
+});
+
 test('an explicit link, a shared event and a co-owner reach only owned details, independently of search', async (t) => {
   const { page, ctx, userUin } = await setupPlayer(t, '关联链路');
   const [first, hidden, same, explicit, , coOp] = ctx.seed.cards;

@@ -59,7 +59,7 @@ CI 的 Node.js 26 任务运行 `pnpm test:coverage`，把 Node 测试运行器�
 
 同一台机器上，把启动或停止 Docker 网络的演练和浏览器回归分开运行。若脚本或样式下载失败，先看测试输出中的浏览器错误。曾在创建 Compose 网络时观测到 Chromium 的 `ERR_NETWORK_CHANGED`。页面留在重新加载提示上，此时等待后续控件或通知连接也会超时。
 
-浏览器操作的[默认等待时间](apps/server/test/browser/fixture.ts)为生产版 8 秒、开发版 15 秒。套件另设 120 秒防止测试卡死。在 Node.js 22.24.0 上，[测试运行器](https://nodejs.org/download/release/latest-jod/docs/api/test.html)也会按整个测试文件计时。单条断言失败应先调查对应操作，不要据此调整网页的请求时限。
+浏览器操作的[默认等待时间](apps/server/test/browser/fixture.ts)为生产版 8 秒、开发版 15 秒。套件另设 120 秒防止测试卡死。在 Node.js 22.24.0 上，[测试运行器](https://nodejs.org/download/release/latest-jod/docs/api/test.html)也会按整个测试文件计时。浏览器测试一次最多并行两个文件，减少多个浏览器争用 CI 运行器的 CPU。单条断言失败应先调查对应操作，不要据此调整网页的请求时限。
 
 日常回归可以单独跑 `pnpm test:browser`，它会重建并使用 Chromium。排查开发态的 Strict Mode、Lit 或控件焦点问题时，可在上面构建后运行以下命令。
 

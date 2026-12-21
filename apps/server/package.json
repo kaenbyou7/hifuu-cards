@@ -11,7 +11,7 @@
     "start": "node dist/index.js",
     "test": "tsx --test test/*.test.ts",
     "test:coverage": "node --import tsx --test --test-randomize --experimental-test-coverage --test-coverage-include='src/{index,server,env,diagnostics}.ts' --test-coverage-include='src/middleware/*.ts' --test-coverage-include='src/services/{attempt-window,card-inventory,wish-extras}.ts' --test-coverage-include='src/routes/{auth,gift}.ts' --test-coverage-include='src/db/{backup,publication,media,media-files,structure,v12,vocabulary}.ts' --test-coverage-lines=90 --test-coverage-branches=80 test/*.test.ts",
-    "test:browser": "tsx --test --test-concurrency=4 --test-timeout=120000 --test-reporter=./test/browser/report.mjs test/browser/*.test.ts",
+    "test:browser": "tsx --test --test-concurrency=2 --test-timeout=120000 --test-reporter=./test/browser/report.mjs test/browser/*.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json --customConditions development --rootDir ../.. && tsc --noEmit -p tsconfig.check.json",
     "db:init": "tsx --conditions=development src/db/init.ts",
     "db:backup": "tsx --conditions=development src/db/backup.ts",

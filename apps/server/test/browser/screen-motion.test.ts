@@ -197,7 +197,20 @@ async function heights(control: Locator, selector: string) {
   return control.evaluate(async (trigger, targetSelector) => {
     const panel = document.querySelector(targetSelector)!;
     const frames = [Math.round(panel.getBoundingClientRect().height)];
-    (trigger as HTMLElement).click();
+    // Browsers don't expose the native ::details-content animation through
+    // getAnimations(). Seek into the real grid transition with a negative
+    // delay so a busy renderer can't skip every intermediate measurement.
+    const surface = panel instanceof HTMLDetailsElement ? '::details-content' : '';
+    const seek = document.createElement('style');
+    seek.textContent = `${targetSelector}${surface} { transition-delay: -40ms, 0s, 0s !important; }`;
+    document.head.append(seek);
+    try {
+      (trigger as HTMLElement).click();
+      await Promise.resolve();
+      frames.push(Math.round(panel.getBoundingClientRect().height));
+    } finally {
+      seek.remove();
+    }
     const start = performance.now();
     do {
       await new Promise(requestAnimationFrame);
@@ -302,7 +315,7 @@ test('pity rules and achievement details ease in both directions at the actual t
     const summary = page.locator(selector).locator('summary');
     const opening = await heights(summary, selector);
     const closing = await heights(summary, selector);
-    assert.ok(new Set(opening).size > 2 && new Set(closing).size > 2);
+    assert.ok(new Set(opening).size > 2 && new Set(closing).size > 2, JSON.stringify({ selector, opening, closing }));
     assert.ok(opening.at(-1)! > opening[0]!);
     assert.equal(opening[0], closing.at(-1));
     if (selector.startsWith('.pack-odds')) await page.locator('#draw-batch').click();

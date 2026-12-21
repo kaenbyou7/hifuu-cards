@@ -24,9 +24,19 @@ export function useCardReader(user: string, draw?: string) {
   const [reading, setReading] = useState<Reading | null>(() => readEntry(user, draw));
 
   const dialog = useRef<HTMLDialogElement>(null);
+  // WebKit can coalesce two synchronous back() calls. Remember where the
+  // player wants to land while the magnifier's traversal is in flight.
+  const leavingZoom = useRef<'reader' | 'closed' | null>(null);
   useLayoutEffect(() => {
     const restore = () => {
       const next = readEntry(user, draw);
+      const destination = leavingZoom.current;
+      leavingZoom.current = null;
+      if (destination && next && !next.zoom) {
+        if (destination === 'closed') window.history.back();
+        else setReading(next);
+        return;
+      }
       const archive = dialog.current;
       const loupe = archive?.querySelector<HTMLDialogElement>('dialog:modal') ?? null;
       cancelDismiss(next && archive);
@@ -64,7 +74,8 @@ export function useCardReader(user: string, draw?: string) {
 
   function dismiss() {
     setReading(null);
-    if (readEntry(user, draw)) window.history.back();
+    if (leavingZoom.current) leavingZoom.current = 'closed';
+    else if (readEntry(user, draw)) window.history.back();
   }
 
   function setZoom(zoom: boolean) {
@@ -72,9 +83,13 @@ export function useCardReader(user: string, draw?: string) {
     if (zoom) visit({ ...reading, zoom: true });
     else {
       const entry = readEntry(user, draw);
-      if (entry?.zoom) window.history.back();
-      // Back may already have advanced while Escape was animating.
-      else setReading(entry);
+      if (entry?.zoom) {
+        leavingZoom.current = 'reader';
+        window.history.back();
+      } else {
+        // Back may already have advanced while Escape was animating.
+        setReading(entry);
+      }
     }
   }
 
