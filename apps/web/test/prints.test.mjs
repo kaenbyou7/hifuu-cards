@@ -178,9 +178,9 @@ test('all art directions have deterministic, equally scaled colour and finish pl
     const plates = master(paper, size.width, size.height);
     assert.deepEqual(plates, master(paper, size.width, size.height));
     if (paper.wrap) {
-      const die = /<clipPath id="packCut">.*?<\/clipPath>/;
-      assert.match(plates.color, die);
-      assert.equal(plates.finish.match(die)?.[0], plates.color.match(die)?.[0]);
+      const cuts = /<clipPath id="(?:packCut|window|glass)">.*?<\/clipPath>/g;
+      assert.match(plates.color, /<clipPath id="packCut">/);
+      assert.deepEqual(plates.finish.match(cuts), plates.color.match(cuts), paper.illustration);
       for (const layer of Object.values(plates)) assert.match(layer, /clip-path="url\(#packCut\)"/);
     }
     for (const svg of Object.values(plates)) {

@@ -10,6 +10,8 @@ import {
   ivory,
   line,
   markings,
+  matte,
+  metal,
   move,
   op,
   paint,
@@ -22,6 +24,7 @@ import {
   star,
   stars,
   use,
+  varnish,
 } from './engraving.js';
 import { gate } from './motifs.js';
 
@@ -87,7 +90,21 @@ function water(y: number) {
     )
   );
 }
-export function shrine(p: Inks) {
+// Only the exposed crown catches light. Stop short of the clouds,
+// overhead wires and treeline crossing the lower part of each circle.
+function crown(x: number, y: number, radius: number, width: number, span: number) {
+  const arc = (Math.PI * radius * span) / 180;
+  return move(
+    x,
+    y,
+    ring(0, 0, radius, metal, width, `stroke-dasharray="${f(arc)} ${f(2 * Math.PI * radius)}" stroke-linecap="round"`),
+    1,
+    -90 - span / 2,
+  );
+}
+
+export function shrine(p: Inks, spot = false) {
+  if (spot) return crown(352, 365, 228, 3, 138) + line('M163 317Q352 355 540 317', varnish, 8);
   const rnd = sequence(1105);
   return (
     rect(0, 0, 704, 1000, ink) +
@@ -145,7 +162,8 @@ export function shrine(p: Inks) {
   );
 }
 
-export function train(p: Inks) {
+export function train(p: Inks, spot = false) {
+  if (spot) return crown(456, 315, 183, 1.8, 110) + star(456, 122, 14, metal);
   const sky =
     rect(0, 0, 704, 700, paint('night')) +
     stars(0, 0, 704, 440, 100) +
@@ -239,7 +257,8 @@ function astrolabe(radius: number, color = gold) {
   return move(0, 0, web, radius / 248);
 }
 
-export function eclipse(p: Inks) {
+export function eclipse(p: Inks, spot = false) {
+  if (spot) return crown(352, 364, 241, 3, 209) + crown(352, 364, 153, 2, 246);
   const rnd = sequence(84669);
   return (
     rect(0, 0, 704, 700, paint('sky')) +
@@ -298,7 +317,13 @@ function umbrella(p: Inks) {
   );
 }
 
-export function parasols(p: Inks) {
+export function parasols(p: Inks, spot = false) {
+  const canopy = (inks: Inks) => (spot ? round(0, 0, 222, matte) + ring(0, 0, 201, metal, 3) : umbrella(inks));
+  const groupOfThree =
+    move(219, 332, canopy(p), 0.92, -36) +
+    move(528, 479, canopy({ ...p, accent: p.wash, wash: p.mid }), 0.76, 18) +
+    move(346, 532, canopy(p), 0.36, 12);
+  if (spot) return groupOfThree;
   const rnd = sequence(888);
   return (
     rect(0, 0, 704, 727, paint('velvet')) +
@@ -311,8 +336,6 @@ export function parasols(p: Inks) {
       const x = rnd() * 764;
       return line(`M${f(x)} ${f(92 + rnd() * 418)}l-35 109`, ivory, rnd() + 0.6, 'opacity=".24"');
     }) +
-    move(202, 315, umbrella(p), 1.04, -36) +
-    move(528, 479, umbrella({ ...p, accent: p.deep, wash: p.mid, light: p.shade }), 0.76, 18) +
-    move(346, 532, umbrella(p), 0.36, 12)
+    groupOfThree
   );
 }

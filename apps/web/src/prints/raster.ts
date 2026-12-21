@@ -158,9 +158,14 @@ function compose(
   // Light passes through the unprinted band of tracing-paper sleeves. Keep
   // the type and sealed edges opaque so they retain their contrast.
   if (paper.wrap === 'glassine') {
-    const tint = ctx.createLinearGradient(0, 458, 0, 669);
-    tint.addColorStop(0, 'transparent');
-    tint.addColorStop(0.48, 'rgba(0,0,0,.29)');
+    // The two bows on the rift flank a small clear window. Keep the
+    // transmitted light centred between them, away from the printed knots.
+    const rift = paper.illustration === 'rift';
+    const tint = rift ? ctx.createRadialGradient(352, 562, 0, 352, 562, 104) : ctx.createLinearGradient(0, 458, 0, 669);
+    tint.addColorStop(0, rift ? 'rgba(0,0,0,.29)' : 'transparent');
+    // The second moon is printed across the translucent band. A denser
+    // ink wash keeps the star chart on the insert from becoming a third moon.
+    tint.addColorStop(0.48, paper.illustration === 'twins' ? 'rgba(0,0,0,.07)' : 'rgba(0,0,0,.29)');
     tint.addColorStop(1, 'transparent');
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = tint;

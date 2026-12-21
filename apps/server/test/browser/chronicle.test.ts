@@ -4,6 +4,10 @@ import { BASE_REGEN_CAP } from '@hifuu/shared';
 import type { Page } from 'playwright';
 import { createTranslator } from '../../../web/src/i18n/index.js';
 import { zhCN } from '../../../web/src/i18n/locales/zh-CN.js';
+import { inks } from '../../../web/src/prints/art/engraving.js';
+import { lights } from '../../../web/src/prints/art/motifs.js';
+import { wrapper } from '../../../web/src/prints/art/wrappers.js';
+import { PACK } from '../../../web/src/prints/spec.js';
 import { letterSeed } from '../helpers/chronicle.js';
 import { button, enterGame, setupPlayer } from './fixture.js';
 
@@ -26,6 +30,50 @@ async function chooseBatch(page: Page, count: number) {
   await page.getByRole('menuitemradio', { name: tr('draw.batchOption', { count }) }).tap();
   await page.getByRole('button', { name: tr('pack.openBatch', { count }), exact: true }).waitFor();
 }
+
+test('sleeve highlights stay behind opaque artwork and outside the writing area', async (t) => {
+  const { page } = await setupPlayer(t, '印版');
+  // Probe the coating map before lighting. A frontal screenshot can hide
+  // an entire misplaced foil line until the player tilts the sleeve.
+  const regions = [
+    ['platform', 260, 420, 330, 92],
+    ['portraits', 304, 551, 96, 26],
+    ['voices', 184, 267, 144, 80],
+    ['wish', 112, 360, 480, 90],
+    ['rift', 616, 277, 26, 26],
+    ['mic', 204, 340, 24, 74],
+    ['choir', 331, 373, 42, 42],
+    ['radio', 342, 300, 230, 26],
+    ['atlas', 112, 360, 480, 90],
+    ['mirror', 112, 250, 48, 279],
+    ['sticks', 309, 449, 92, 17],
+    ['eclipse', 170, 516, 360, 98],
+  ] as const;
+  const { width, height } = PACK;
+  for (const [id, x, y, w, h] of regions) {
+    const { finish } = wrapper(id, 'foil', inks.jade);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs>${lights}</defs>${finish}</svg>`;
+    const result = await page.evaluate(
+      async (plate) => {
+        const image = new Image();
+        image.src = `data:image/svg+xml,${encodeURIComponent(plate.svg)}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+        // Black gives the same premultiplied RGB as the WebGL upload.
+        ctx.fillRect(0, 0, image.width, image.height);
+        ctx.drawImage(image, 0, 0);
+        const scene = ctx.getImageData(70, 112, 564, 500);
+        const foreground = ctx.getImageData(plate.x, plate.y, plate.w, plate.h);
+        return [scene, foreground].map(({ data }) => data.some((value, i) => i % 4 !== 3 && value > 8));
+      },
+      { svg, x, y, w, h },
+    );
+    assert.deepEqual(result, [true, false], id);
+  }
+});
 
 test('enlarged type leaves the split action and quantity menu reachable at the stock cap', async (t) => {
   const { page } = await setup(t, '数量菜单', { chronicle: BASE_REGEN_CAP });

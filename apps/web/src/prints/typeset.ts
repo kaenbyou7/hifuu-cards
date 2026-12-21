@@ -213,6 +213,31 @@ class Press {
 
 const small: TypeStyle = { weight: 600, spacing: 3, sans: true };
 
+// A shelf sample has no wish or destination yet. Print its device in the
+// same pass as the inscription so the two can never overlap or get cached.
+function sleeveEmblem(ctx: Context, design: 'wish' | 'atlas', p: Inks) {
+  const stamp = (mark: Path2D, color: string) => {
+    ctx.fillStyle = color;
+    ctx.fill(mark);
+  };
+  ctx.save();
+  ctx.translate(352, 396);
+  stamp(new Path2D('M-188 0L-85-4L-72 0L-85 4ZM188 0L85-4L72 0L85 4Z'), p.deep);
+  if (design === 'wish') {
+    stamp(new Path2D('M-51-19L-35 0L-51 19L-67 0ZM51-19L35 0L51 19L67 0Z'), p.deep);
+    stamp(new Path2D('M0-45Q5-6 38 0Q5 6 0 41Q-5 6-38 0Q-5-6 0-45Z'), p.accent);
+  } else {
+    ctx.beginPath();
+    ctx.arc(0, 0, 35, 0, 2 * Math.PI);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = p.mid;
+    ctx.stroke();
+    stamp(new Path2D('M-39 34L-10-11L10 11Z'), p.deep);
+    stamp(new Path2D('M39-34L-10-11L10 11Z'), p.accent);
+  }
+  ctx.restore();
+}
+
 export function typeset(
   ctx: Context,
   spot: Context | null,
@@ -246,9 +271,11 @@ export function typeset(
   if (!subject) return;
   if (subject.kind === 'pack') {
     if (!paper.wrap) return;
-    if (subject.inscription) {
-      const label = sanitizeDisplayText(subject.inscription, { fallback: '' });
+    const label = subject.inscription && sanitizeDisplayText(subject.inscription, { fallback: '' });
+    if (label) {
       press.text(label, 352, 405, 402, 48, '#252644', { spacing: 2, min: 22 });
+    } else if (paper.illustration === 'wish' || paper.illustration === 'atlas') {
+      sleeveEmblem(ctx, paper.illustration, inks[paper.palette]);
     }
     const mark =
       paper.finish === 'deboss'

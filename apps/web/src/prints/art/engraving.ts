@@ -12,6 +12,9 @@ export const cinn = '#ae251e';
 export const metal = '#f00';
 export const varnish = '#0f0';
 export const emboss = '#00f';
+// Wrapper coatings use premultiplied RGB. Opaque black knocks out all
+// three channels underneath a foreground silhouette, including its edges.
+export const matte = '#000';
 
 export interface Inks {
   deep: string;

@@ -51,7 +51,7 @@ export type CardPrint = {
   code?: string;
 };
 // The numeral on the snow seal turns through half a revolution at reveal.
-export const SNOW_SEAL_PATH = 'M275 436A77 77 0 1 0 429 436A77 77 0 1 0 275 436Q271 276 429 252';
+export const SNOW_SEAL_PATH = 'M288 427A64 64 0 1 0 416 427A64 64 0 1 0 288 427Q288 306 398 278';
 export type WrapperPrint = { kind: 'pack'; pack: PackDefinitionDTO; inscription?: string };
 export type Subject = CardPrint | WrapperPrint;
 export type Design = NonNullable<CardAppearance['composition']> | Plate;
