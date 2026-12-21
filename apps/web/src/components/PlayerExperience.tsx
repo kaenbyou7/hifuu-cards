@@ -26,14 +26,21 @@ export function PlayerExperience({ user }: { user: Pick<UserSummaryDTO, 'xpCells
     // before revealing the new one, even when the two percentages match.
     const start = performance.now();
     const fill = 260;
-    const resetAt = wrap ? fill + 70 : 0;
+    let resetAt = wrap ? undefined : 0;
     const duration = 360;
     let frame = 0;
     const tick = (now: number) => {
       const elapsed = Math.max(0, now - start);
-      if (elapsed < resetAt) {
-        indicator.value = from + (100 - from) * effectsProgress(elapsed / fill, fill);
-      } else {
+      if (resetAt === undefined) {
+        // Start the hold on the frame that actually shows a full bar.
+        // A slow frame can skip over the entire scheduled hold.
+        if (elapsed >= fill) {
+          indicator.value = 100;
+          resetAt = elapsed + 70;
+        } else {
+          indicator.value = from + (100 - from) * effectsProgress(elapsed / fill, fill);
+        }
+      } else if (elapsed >= resetAt) {
         shownLevel.current = level;
         const initial = wrap ? 0 : from;
         if (elapsed >= resetAt + duration || initial === target) {

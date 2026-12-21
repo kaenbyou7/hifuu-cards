@@ -4,7 +4,7 @@ import { LEVEL_CELLS } from '@hifuu/shared';
 import type { Locator, Page } from 'playwright';
 import { createTranslator } from '../../../web/src/i18n/index.js';
 import { zhCN } from '../../../web/src/i18n/locales/zh-CN.js';
-import { button, enterGame, nav, player, setupPlayer } from './fixture.js';
+import { button, enterGame, nav, player, setupPlayer, watchDialogMotion } from './fixture.js';
 
 const tr = createTranslator('zh-CN', zhCN);
 
@@ -247,22 +247,13 @@ test('salvage and zoom dialogs finish their transitions before releasing the cor
   await ctx.mintCopies(userUin, card.id, 2);
   await enterGame(page);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const events = await page.evaluateHandle(() => {
-    const motion: string[] = [];
-    document.addEventListener('transitionrun', (event) => {
-      const el = event.target;
-      if (el instanceof HTMLDialogElement && event.propertyName === 'transform') {
-        motion.push(el.classList[0] + (el.dataset.closing ? '-out' : '-in'));
-      }
-    });
-    return motion;
-  });
+  const events = await watchDialogMotion(page);
   await nav(page, tr('nav.market')).click();
   const salvage = button(page, tr('market.salvageAction'));
   await salvage.click();
   const confirm = page.locator('.market-salvage-dialog:modal');
   await confirm.waitFor();
-  await page.waitForFunction((list) => list.includes('market-salvage-dialog-in'), events);
+  await page.waitForFunction((list) => list.includes('market-salvage-dialog-in:transform'), events);
   await page.keyboard.press('Escape');
   await confirm.waitFor({ state: 'detached' });
   assert.ok(await salvage.evaluate((el) => el.matches(':focus-within')));
@@ -283,7 +274,8 @@ test('salvage and zoom dialogs finish their transitions before releasing the cor
   await page.locator('dialog:modal').waitFor({ state: 'detached' });
   const transitions = await events.jsonValue();
   for (const name of ['market-salvage-dialog', 'collection-dialog', 'print-loupe']) {
-    assert.ok(transitions.includes(`${name}-in`) && transitions.includes(`${name}-out`), JSON.stringify(transitions));
+    for (const phase of ['in', 'out'])
+      assert.ok(transitions.includes(`${name}-${phase}:transform`), JSON.stringify(transitions));
   }
 });
 

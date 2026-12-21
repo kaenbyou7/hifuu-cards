@@ -14,6 +14,7 @@ import {
   retryPendingDraw,
   seedPendingDraw,
   setupPlayer,
+  watchDialogMotion,
 } from './fixture.js';
 
 const tr = createTranslator('zh-CN', zhCN);
@@ -214,15 +215,7 @@ test('a late plate cannot blank a page turn, loupe or restored desk, nor replace
       const layer = document.querySelector('.print-loupe:modal');
       return layer && getComputedStyle(layer).opacity === '1';
     });
-    const exits = await page.evaluateHandle(() => {
-      const closing: string[] = [];
-      document.addEventListener('transitionrun', (event) => {
-        if (event.target instanceof HTMLDialogElement && event.target.dataset.closing) {
-          closing.push(...event.target.classList);
-        }
-      });
-      return closing;
-    });
+    const exits = await watchDialogMotion(page);
     await page.goBack();
     await zoom.waitFor({ state: 'detached' });
     await plates.evaluate((jobs) => jobs.resume());
@@ -234,8 +227,8 @@ test('a late plate cannot blank a page turn, loupe or restored desk, nor replace
     assert.deepEqual(failures, []);
     await page.goBack();
     await dialog.waitFor({ state: 'hidden' });
-    const layers = await exits.jsonValue();
-    assert.ok(layers.includes('print-loupe') && layers.includes('collection-dialog'), JSON.stringify(layers));
+    const layers = (await exits.jsonValue()).filter((event) => event.endsWith(':transform'));
+    assert.deepEqual(layers, ['print-loupe-out:transform', 'collection-dialog-out:transform']);
   } finally {
     await plates.evaluate((jobs) => jobs.resume());
   }

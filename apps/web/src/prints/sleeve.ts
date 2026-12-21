@@ -60,7 +60,16 @@ export function exchangeSleeve(live: HTMLElement, gpu: boolean, finished: () => 
     ],
     { duration: 335, easing: 'cubic-bezier(.23,.75,.26,1)', id: 'sleeve-exchange' },
   );
+  // Printing the incoming sleeve can take longer than the whole transition.
+  // Hold the first pose until the next frame, after both surfaces are ready.
+  leave.pause();
+  enter.pause();
+  const start = requestAnimationFrame(() => {
+    leave.play();
+    enter.play();
+  });
   const clear = () => {
+    cancelAnimationFrame(start);
     enter.removeEventListener('finish', clear);
     enter.removeEventListener('cancel', clear);
     enter.cancel();

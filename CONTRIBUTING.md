@@ -47,6 +47,8 @@ for engine in chromium firefox webkit; do
 done
 ```
 
+浏览器用例失败时，GitHub Actions 的检查注释会显示用例名、文件位置和错误摘要。完整调用栈保留在对应任务的 `Browser tests` 日志中。测试动效时，尽量在状态改变时读取实际过渡。浏览器可能在弹窗关闭后才派发 `transitionrun`。
+
 CI 的 Node.js 26 任务运行 `pnpm test:coverage`，把 Node 测试运行器的覆盖率表写入任务摘要，同时[打乱服务端测试顺序](https://nodejs.org/api/cli.html#--test-randomize)。本地使用支持的 Node.js 26 版本执行同一命令。共享层只统计图鉴合并与媒体规则，要求行覆盖率至少 95%、分支至少 90%。服务端统计入口、运行配置、诊断、中间件、认证、赠礼、库存、祈愿回信、存档扩展、备份、发布和媒体等[选定模块](apps/server/package.json)，要求行至少 90%、分支至少 80%。阈值按各组汇总。前端组件静态渲染测试随 `pnpm test` 执行，实际输入、布局和焦点交给浏览器套件验证。
 
 复现服务端随机顺序失败时，使用日志中的种子替换下面的示例值。独立准备玩家、库存与奖励，修改公共快照后在测试清理阶段恢复。

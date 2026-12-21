@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import type { Page } from 'playwright';
 import { createTranslator } from '../../../web/src/i18n/index.js';
 import { zhCN } from '../../../web/src/i18n/locales/zh-CN.js';
-import { button, enterGame, nav, player, setupPlayer } from './fixture.js';
+import { button, enterGame, nav, player, setupPlayer, watchDialogMotion } from './fixture.js';
 
 const tr = createTranslator('zh-CN', zhCN);
 
@@ -197,21 +197,14 @@ test('recent notifications animate the dialog and scrim together and release foc
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const open = page.getByRole('button', { name: tr('results.title') });
   const dialog = page.locator('dialog.result-history');
-  const transitions = await dialog.evaluateHandle((el) => {
-    const events: string[] = [];
-    el.addEventListener('transitionrun', (event) => {
-      if (!(event instanceof TransitionEvent) || event.target !== el) return;
-      // WebKit exposes an empty pseudo-element name on the backdrop effect,
-      // and null for the dialog itself. Verify the scrim's transition too.
-      const effect = 'animation' in event && event.animation instanceof Animation ? event.animation.effect : null;
-      const scrim =
-        effect instanceof KeyframeEffect &&
-        effect.pseudoElement === '' &&
-        getComputedStyle(el, '::backdrop').transitionProperty === event.propertyName;
-      events.push(event.propertyName + (scrim ? '::backdrop' : event.pseudoElement));
-    });
-    return events;
-  });
+  const transitions = await watchDialogMotion(page);
+  const checkTransitions = async (phase: 'in' | 'out') => {
+    const properties = ['opacity', 'opacity::backdrop', 'transform'];
+    assert.deepEqual(
+      await transitions.evaluate((events) => events.splice(0).toSorted()),
+      properties.map((property) => `result-history-${phase}:${property}`),
+    );
+  };
   for (const dismiss of [
     () => page.mouse.click(4, 320),
     () => page.keyboard.press('Escape'),
@@ -222,11 +215,10 @@ test('recent notifications animate the dialog and scrim together and release foc
     await dialog.evaluate(async (el) => {
       await Promise.all(el.getAnimations().map((animation) => animation.finished));
     });
-    const expected = ['opacity', 'opacity::backdrop', 'transform'];
-    assert.deepEqual(await transitions.evaluate((events) => events.splice(0).toSorted()), expected);
+    await checkTransitions('in');
     await dismiss();
     await dialog.waitFor({ state: 'hidden' });
-    assert.deepEqual(await transitions.evaluate((events) => events.splice(0).toSorted()), expected);
+    await checkTransitions('out');
     assert.ok(await open.evaluate((el) => el.matches(':focus-within')));
   }
 });

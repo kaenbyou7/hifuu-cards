@@ -132,6 +132,29 @@ export async function player(...args: Parameters<typeof setupPlayer>) {
   return visitor;
 }
 
+// With a busy compositor, transitionrun can arrive after close() has
+// removed data-closing. Read the actual transition when each state commits.
+export function watchDialogMotion(page: Page) {
+  return page.evaluateHandle(() => {
+    const events: string[] = [];
+    new MutationObserver((records) => {
+      for (const { target } of records) {
+        if (!(target instanceof HTMLDialogElement) || !target.open) continue;
+        const phase = target.dataset.closing ? 'out' : 'in';
+        for (const animation of target.getAnimations({ subtree: true })) {
+          const { effect } = animation;
+          if (!(animation instanceof CSSTransition) || !(effect instanceof KeyframeEffect) || effect.target !== target)
+            continue;
+          // WebKit uses an empty string for the backdrop and null for the surface.
+          const pseudo = effect.pseudoElement === '' ? '::backdrop' : (effect.pseudoElement ?? '');
+          events.push(`${target.classList[0]}-${phase}:${animation.transitionProperty}${pseudo}`);
+        }
+      }
+    }).observe(document, { subtree: true, attributeFilter: ['open', 'data-closing'] });
+    return events;
+  });
+}
+
 // Both the cold preload and a regular refresh carry a collection body.
 export const isAlbumRequest = (url: URL) => url.pathname === '/api/collection';
 
