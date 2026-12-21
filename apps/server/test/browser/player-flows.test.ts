@@ -640,17 +640,36 @@ test('#3 history navigation releases the top layer and preserves the collection 
   const modal = page.locator('dialog:modal');
   const home = nav(page, tr('nav.draw'));
   for (const layer of ['detail', 'closing']) {
+    if (layer === 'closing') await page.emulateMedia({ reducedMotion: 'no-preference' });
     await card.scrollIntoViewIfNeeded();
     await card.click();
     await page.locator('.collection-dialog:modal').waitFor();
     const top = await position();
     assert.ok(top > 0);
     if (layer === 'closing') {
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      // Hold the actual exit until Back lands. On a busy runner the whole
+      // transition can finish between sending Escape and the next query.
+      await modal.evaluate(async (dialog) => {
+        await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished));
+        const observer = new MutationObserver(() => {
+          observer.disconnect();
+          for (const animation of dialog.getAnimations()) animation.pause();
+        });
+        observer.observe(dialog, { attributeFilter: ['data-closing'] });
+      });
       await page.keyboard.press('Escape');
       await page.locator('.collection-dialog[data-closing=true]').waitFor();
     }
     await page.goBack();
+    if (layer === 'closing') {
+      const paused = await modal.evaluate((dialog) => {
+        const animations = dialog.getAnimations();
+        const held = animations.some((animation) => animation.playState === 'paused');
+        for (const animation of animations) animation.finish();
+        return held;
+      });
+      assert.ok(paused, 'Back must arrive during the dismissal');
+    }
     await modal.waitFor({ state: 'hidden' });
     await card.waitFor();
     assert.ok(Math.abs((await position()) - top) <= 1, layer);
@@ -686,7 +705,11 @@ test('F4 repeated Escape closes the archive and restores focus', async (t) => {
       await page.keyboard.press('Escape');
       if (interval) await page.waitForTimeout(interval);
       await page.keyboard.press('Escape');
-      await modal.waitFor({ state: 'detached', timeout: 1200 });
+      // The first paint can occupy the renderer while dismissal is pending.
+      // Check that Escape consumed exactly the reader entry before reopening.
+      await page.waitForFunction(() => !history.state?.hifuuReader);
+      assert.equal(await page.evaluate(() => history.state?.hifuuTab), 'collection');
+      assert.equal(await modal.count(), 0);
       assert.ok(await card.evaluate((el) => el.matches(':focus') && el.checkVisibility()));
     }
   }
