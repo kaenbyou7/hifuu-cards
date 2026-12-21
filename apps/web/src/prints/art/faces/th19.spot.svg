@@ -1,0 +1,1024 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 810" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <clipPath id="clip2">
+      <path d="M73-26C83 68 214 91 323 178S499 283 257 533L501 560C731 266 494 143 379 85S247 21 209-26Z" fill="#fff9e9" />
+    </clipPath>
+    <filter id="soft5" x="-40%" y="-45%" width="185%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <clipPath id="clip9">
+      <path d="M-30 548C161 430 322 631 635 459V860H-80Z" fill="#fff9ef" />
+    </clipPath>
+    <clipPath id="clip12">
+      <rect x="0" y="0" width="600" height="810" rx="29" fill="#000" />
+    </clipPath>
+    <mask id="silver" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="810">
+      <rect x="0" y="0" width="600" height="810" fill="#000" />
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <g clip-path="url(#clip12)">
+          <rect x="0" y="0" width="600" height="810" fill="#000000" />
+          <path d="M73-26C83 68 214 91 323 178S499 283 257 533L501 560C731 266 494 143 379 85S247 21 209-26Z" fill="#000000" />
+          <g clip-path="url(#clip2)">
+            <g transform="translate(435 1) rotate(165) scale(0.45947906317496506)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(243 183) rotate(20) scale(0.8131698149525963)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(233 348) rotate(81) scale(0.9851368328388974)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(271 12) rotate(140) scale(0.7102434631009515)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(471 378) rotate(179) scale(0.41755999730942656)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(136 100) rotate(175) scale(0.3765975718727102)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(88 441) rotate(13) scale(0.41611243872419934)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(190 49) rotate(81) scale(0.7201961697142387)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(449 267) rotate(174) scale(0.5458862401722431)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(141 163) rotate(56) scale(0.9898522413320558)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(458 92) rotate(158) scale(0.7807718311668308)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(549 235) rotate(49) scale(0.46166958382119355)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(63 63) rotate(165) scale(0.8684194403740149)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(486 107) rotate(64) scale(0.3030626462639355)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(507 452) rotate(155) scale(0.8218194721522232)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(71 348) rotate(13) scale(0.9498902926457009)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(141 -13) rotate(20) scale(0.7107431927872536)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(407 112) rotate(93) scale(0.5564013711139165)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(415 225) rotate(155) scale(0.4940500894901768)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(72 313) rotate(40) scale(0.6893618333869559)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(263 40) rotate(98) scale(0.30208564399321186)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(421 160) rotate(32) scale(0.9971844182651444)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(353 427) rotate(73) scale(0.5731628093361152)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(281 24) rotate(152) scale(0.5846891012539004)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(321 302) rotate(74) scale(0.9877362504661604)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(278 103) rotate(94) scale(0.44662218589141855)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(251 188) rotate(175) scale(0.9112772000990612)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(536 168) rotate(100) scale(0.48610035958243214)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(317 13) rotate(154) scale(1.00574434820693)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(45 62) rotate(158) scale(0.6324202179339216)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(532 279) rotate(162) scale(1.0999214487491922)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(306 121) rotate(1) scale(0.4526289283896487)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(322 58) rotate(59) scale(0.8807844310545032)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(381 45) rotate(38) scale(0.4341558327049119)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(381 219) rotate(22) scale(0.5575846905358748)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(90 111) rotate(70) scale(0.4619746563201139)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(371 -15) rotate(94) scale(0.33709873397530804)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(490 333) rotate(84) scale(0.9581522699159539)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(430 32) rotate(95) scale(0.7749683344986782)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(250 459) rotate(105) scale(0.6945614162916779)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(85 135) rotate(20) scale(0.895102981873694)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(298 150) rotate(112) scale(0.4356538851905955)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(374 177) rotate(36) scale(0.7821836906538415)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(320 216) rotate(141) scale(0.5560464488738287)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(169 181) rotate(48) scale(1.0286919538223123)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(492 442) rotate(90) scale(0.84449163549897)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(72 54) rotate(84) scale(0.5612072702275661)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(61 211) rotate(43) scale(0.5197146952952418)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(218 218) rotate(60) scale(0.31375636624673653)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(102 436) rotate(20) scale(0.5397019544230528)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(180 277) rotate(37) scale(1.0033442151551915)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(503 299) rotate(118) scale(0.7893264340137514)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(429 402) rotate(73) scale(0.5218362643164036)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(428 417) rotate(94) scale(0.3904159094873081)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(499 276) rotate(175) scale(0.5817752868682912)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(554 245) rotate(100) scale(0.9508785118007408)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(258 51) rotate(147) scale(0.702533632520991)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(446 368) rotate(38) scale(0.8989406541747098)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(527 396) rotate(8) scale(0.9241373946213769)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(452 305) rotate(83) scale(0.5132799563302511)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(214 171) rotate(75) scale(0.32776044681951555)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(261 168) rotate(21) scale(0.3702906579446702)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(540 78) rotate(23) scale(0.764006993037947)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(127 307) rotate(6) scale(0.44318400688628595)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(354 279) rotate(137) scale(0.3732872625051388)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(506 54) rotate(137) scale(0.9452562131611622)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(129 425) rotate(159) scale(0.7200886138736691)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(186 32) rotate(74) scale(0.7321724584205215)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(532 372) rotate(86) scale(0.5316106017110143)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(218 131) rotate(168) scale(0.9459270653486078)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(203 54) rotate(66) scale(0.38620498072819476)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(434 60) rotate(54) scale(0.3075127438440883)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(319 354) rotate(121) scale(0.37645552125284654)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(381 150) rotate(98) scale(0.43853631150820704)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(97 149) rotate(151) scale(0.4851001377922925)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(157 237) rotate(122) scale(0.303763257285024)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(428 93) rotate(68) scale(0.8304921535080603)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(528 135) rotate(166) scale(0.987274544485357)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(504 284) rotate(175) scale(0.60891140284091)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(186 32) rotate(124) scale(0.46332383247469344)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(350 294) rotate(124) scale(0.6712975809558985)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(449 50) rotate(45) scale(0.4222568418633329)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(230 336) rotate(160) scale(1.058795424612548)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(543 -20) rotate(33) scale(0.6262439888040175)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(180 431) rotate(120) scale(0.5423675267214664)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(100 352) rotate(142) scale(0.31509382861937946)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(381 372) rotate(141) scale(0.5231261005403732)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(261 -19) rotate(60) scale(0.45250993737583534)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(555 335) rotate(79) scale(0.9704532897162812)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(447 244) rotate(96) scale(0.592840350743397)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(88 186) rotate(95) scale(0.9494525758585448)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(401 211) rotate(164) scale(1.075257035099936)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(224 249) rotate(7) scale(0.5947902617527177)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(47 233) rotate(39) scale(0.6239313906945327)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(70 194) rotate(65) scale(0.30906142581367274)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(477 287) rotate(45) scale(0.7365221110924236)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(264 433) rotate(118) scale(0.8386818021358364)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(422 148) rotate(96) scale(0.41982549812226966)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(396 21) rotate(16) scale(0.7904314960984286)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(218 23) rotate(14) scale(0.4473948155928468)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(527 82) rotate(172) scale(1.0159524215615314)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(275 165) rotate(15) scale(0.6276791545532845)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(197 155) rotate(39) scale(0.8177028564487576)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(153 144) rotate(84) scale(0.9120353301784434)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(47 -13) rotate(114) scale(0.8759704924207448)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(350 221) rotate(10) scale(1.0906262986077262)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(180 317) rotate(113) scale(0.7645279083971408)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(393 386) rotate(146) scale(0.7749930322569988)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(123 129) rotate(29) scale(0.5580773409409645)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(256 235) rotate(85) scale(0.345026136421816)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(184 375) rotate(172) scale(0.7465663427616983)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(510 242) rotate(83) scale(0.903612982305704)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(469 232) rotate(133) scale(0.7940431697493748)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(69 128) rotate(46) scale(0.8247850970939554)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(143 -13) rotate(72) scale(0.6908841504160894)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(450 417) rotate(30) scale(0.5120458713696584)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(233 260) rotate(102) scale(0.3829931851312615)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(370 352) rotate(117) scale(0.9332677119993729)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(283 26) rotate(143) scale(0.9301717739247313)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(448 165) rotate(176) scale(0.6843595565619085)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(53 446) rotate(83) scale(0.6327082749807602)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(524 279) rotate(108) scale(0.9871992624726642)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(205 193) rotate(36) scale(0.3177068727936073)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(380 -17) rotate(166) scale(0.7604673634032684)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(155 135) rotate(133) scale(0.9206932635829757)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(96 35) rotate(29) scale(1.0006399389404332)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(107 305) rotate(172) scale(1.0566664734622977)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(338 17) rotate(110) scale(0.6444567883224177)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(411 265) rotate(81) scale(0.42086805863023147)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(204 182) rotate(19) scale(0.666404292316762)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(378 450) rotate(123) scale(0.6927136339630745)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(32 221) rotate(143) scale(0.6276723045986294)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(363 295) rotate(2) scale(0.576612624263469)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(314 436) rotate(98) scale(0.3034257978343722)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(424 68) rotate(43) scale(0.42960674325079107)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(367 35) rotate(50) scale(0.8185441699487526)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(153 61) rotate(22) scale(0.8458228299507184)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(386 139) rotate(78) scale(0.696632263335304)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(222 355) rotate(167) scale(0.8200185981356372)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(36 280) rotate(82) scale(0.4296005673228185)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(195 215) rotate(105) scale(0.3332799437191401)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(524 71) rotate(80) scale(0.7050053070791935)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(247 95) rotate(81) scale(0.7289441635184405)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(387 406) rotate(91) scale(1.057103145659301)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(535 362) rotate(27) scale(0.46113742739504227)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(133 226) rotate(154) scale(0.8840854081376399)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(494 213) rotate(121) scale(0.47822676777027784)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(104 232) rotate(95) scale(0.7435612630783504)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(420 183) rotate(57) scale(0.9234689702336252)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(244 456) rotate(72) scale(0.7286382706274361)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(388 53) rotate(149) scale(1.0554319274425021)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(372 69) rotate(82) scale(0.755330347066673)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(167 189) rotate(82) scale(0.6753973117920156)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(168 176) rotate(72) scale(0.9575195441256019)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(263 157) rotate(96) scale(1.0905439838283104)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(250 239) rotate(49) scale(0.7603315080499937)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(276 380) rotate(92) scale(0.7064589369372398)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(178 198) rotate(89) scale(0.9682769664768676)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(85 143) rotate(6) scale(0.8105267434637105)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(458 351) rotate(75) scale(1.0218033048471076)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(99 232) rotate(95) scale(0.3562206921594192)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(493 234) rotate(35) scale(1.0035303994198268)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+            <g transform="translate(266 52) rotate(133) scale(0.9157047047896203)" opacity="0.46">
+              <path d="M-4 0L1-3L7-1L3 2Z" fill="#000000" />
+            </g>
+          </g>
+          <use transform="translate(-2 35) rotate(19) scale(1.1336526369443718)" href="#stamp0" />
+          <use transform="translate(-12 114) rotate(121) scale(0.615031412432647)" href="#stamp0" />
+          <use transform="translate(1 193) rotate(45) scale(0.8612120363294404)" href="#stamp0" />
+          <use transform="translate(-5 272) rotate(175) scale(0.6509100523255702)" href="#stamp0" />
+          <use transform="translate(-4 351) rotate(56) scale(0.7856773833845925)" href="#stamp0" />
+          <use transform="translate(3 430) rotate(174) scale(0.6817796722241324)" href="#stamp0" />
+          <use transform="translate(608 17) rotate(-42) scale(0.8506607752879034)" href="#stamp3" />
+          <use transform="translate(614 100) rotate(42) scale(0.7874080864796926)" href="#stamp3" />
+          <use transform="translate(604 183) rotate(128) scale(1.0370915333885429)" href="#stamp3" />
+          <use transform="translate(608 266) rotate(-43) scale(1.113806192060597)" href="#stamp3" />
+          <use transform="translate(607 349) rotate(79) scale(0.6110344910385488)" href="#stamp3" />
+          <use transform="translate(613 432) rotate(79) scale(1.091807366834613)" href="#stamp3" />
+          <use transform="translate(395 -9) rotate(118) scale(0.5835336570885269)" href="#stamp4" />
+          <use transform="translate(437 -9) rotate(17) scale(0.547205825849632)" href="#stamp4" />
+          <use transform="translate(489 -9) rotate(-30) scale(0.8719556684931907)" href="#stamp4" />
+          <use transform="translate(524 -9) rotate(-14) scale(1.0742822383297674)" href="#stamp4" />
+          <use transform="translate(569 -9) rotate(148) scale(0.596919163999281)" href="#stamp4" />
+          <use transform="translate(603 -9) rotate(69) scale(0.955875148003214)" href="#stamp4" />
+          <use transform="translate(27 488) rotate(161) scale(1.0002346376387519)" href="#stamp5" />
+          <use transform="translate(73 499) rotate(-32) scale(1.0430793908941887)" href="#stamp5" />
+          <use transform="translate(116 510) rotate(93) scale(0.7433949313654341)" href="#stamp5" />
+          <use transform="translate(162 521) rotate(100) scale(1.1094989312558126)" href="#stamp5" />
+          <use transform="translate(201 532) rotate(54) scale(0.6179757634897755)" href="#stamp5" />
+          <use transform="translate(249 543) rotate(78) scale(1.1638075807874366)" href="#stamp5" />
+          <circle cx="140" cy="193" r="105" fill="#000000" />
+          <circle cx="140" cy="193" r="112" stroke-dasharray="4 7" fill="none" stroke="#000000" stroke-width="2" opacity="0.83" />
+          <use transform="translate(110 12) rotate(116) scale(0.4)" opacity="0.76" href="#stamp6" />
+          <use transform="translate(162 41) rotate(122) scale(0.49)" opacity="0.76" href="#stamp6" />
+          <use transform="translate(212 32) rotate(116) scale(0.52)" opacity="0.76" href="#stamp6" />
+          <use transform="translate(250 78) rotate(125) scale(0.55)" opacity="0.76" href="#stamp6" />
+          <use transform="translate(299 64) rotate(121) scale(0.58)" opacity="0.76" href="#stamp6" />
+          <use transform="translate(322 107) rotate(133) scale(0.53)" opacity="0.76" href="#stamp6" />
+          <g transform="translate(561 506) rotate(16) scale(1.25)">
+            <use transform="translate(-3 0) rotate(-61.21) scale(1.1650128176381092)" href="#stamp1" />
+            <use transform="translate(-2 0) rotate(-34.58) scale(1.1185120323249604)" href="#stamp1" />
+            <use transform="translate(-1 0) rotate(-22.15) scale(0.7433020985924583)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(1.5) scale(0.7038866454371157)" href="#stamp1" />
+            <use transform="translate(1 0) rotate(16.74) scale(0.9906650145005287)" href="#stamp1" />
+            <use transform="translate(2 0) rotate(37.85) scale(0.6603303671916063)" href="#stamp1" />
+            <use transform="translate(3 0) rotate(52.65) scale(1.0602524589292974)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+          </g>
+          <g transform="translate(4 469) rotate(14) scale(1.42)">
+            <use transform="translate(-3 0) rotate(-54.58) scale(0.6043131520413471)" href="#stamp1" />
+            <use transform="translate(-2 0) rotate(-41.48) scale(0.8763069657289349)" href="#stamp1" />
+            <use transform="translate(-1 0) rotate(-23.41) scale(0.8066066149321816)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(-4.34) scale(0.9262341237789871)" href="#stamp1" />
+            <use transform="translate(1 0) rotate(16.02) scale(0.8225718389759225)" href="#stamp1" />
+            <use transform="translate(2 0) rotate(38.46) scale(1.0853794016103098)" href="#stamp1" />
+            <use transform="translate(3 0) rotate(52.43) scale(1.0553957950633726)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+          </g>
+          <g transform="translate(98 499) rotate(-36) scale(1.1)">
+            <use transform="translate(-3 0) rotate(-56.74) scale(0.705746218360589)" href="#stamp1" />
+            <use transform="translate(-2 0) rotate(-34.46) scale(0.9571866178431583)" href="#stamp1" />
+            <use transform="translate(-1 0) rotate(-21.43) scale(0.9910456474594752)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(-1.56) scale(0.6948087558124783)" href="#stamp1" />
+            <use transform="translate(1 0) rotate(17) scale(1.0975747561484168)" href="#stamp1" />
+            <use transform="translate(2 0) rotate(42.39) scale(0.7695433684650996)" href="#stamp1" />
+            <use transform="translate(3 0) rotate(58.15) scale(0.7229645250905666)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+          </g>
+          <g transform="translate(49 504) rotate(-1) scale(0.8)">
+            <use transform="translate(-3 0) rotate(-60.31) scale(0.9294349712784429)" href="#stamp1" />
+            <use transform="translate(-2 0) rotate(-36.58) scale(0.6976963493673911)" href="#stamp1" />
+            <use transform="translate(-1 0) rotate(-22.36) scale(0.722418597995717)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(-1.8) scale(0.7096542772410654)" href="#stamp1" />
+            <use transform="translate(1 0) rotate(18.1) scale(1.0881783541979035)" href="#stamp1" />
+            <use transform="translate(2 0) rotate(33.28) scale(0.6694145408587691)" href="#stamp1" />
+            <use transform="translate(3 0) rotate(58.5) scale(0.9761777754112376)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+          </g>
+          <g transform="translate(249 530) rotate(12) scale(0.51)">
+            <use transform="translate(-3 0) rotate(-61.93) scale(1.145544646374324)" href="#stamp1" />
+            <use transform="translate(-2 0) rotate(-33.68) scale(0.9968954161688636)" href="#stamp1" />
+            <use transform="translate(-1 0) rotate(-21.71) scale(0.9615360856062096)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(0.4) scale(0.8756891823032842)" href="#stamp1" />
+            <use transform="translate(1 0) rotate(19.35) scale(0.8556110281270395)" href="#stamp1" />
+            <use transform="translate(2 0) rotate(42.42) scale(0.7908798800231525)" href="#stamp1" />
+            <use transform="translate(3 0) rotate(61.99) scale(0.7566805187052972)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+          </g>
+          <g transform="translate(613 273) rotate(-35) scale(0.88)">
+            <use transform="translate(-3 0) rotate(-54.59) scale(0.6023883736509411)" href="#stamp1" />
+            <use transform="translate(-2 0) rotate(-37.31) scale(0.9336416976135664)" href="#stamp1" />
+            <use transform="translate(-1 0) rotate(-19.84) scale(0.8410402847215743)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(-1.31) scale(0.998300431339364)" href="#stamp1" />
+            <use transform="translate(1 0) rotate(23.64) scale(1.0128698435482026)" href="#stamp1" />
+            <use transform="translate(2 0) rotate(42.02) scale(0.6657445854499227)" href="#stamp1" />
+            <use transform="translate(3 0) rotate(61.02) scale(0.6845555039580457)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+          </g>
+          <g transform="translate(554 -8) rotate(164) scale(1.16)">
+            <use transform="translate(-3 0) rotate(-55.91) scale(0.6143231054852951)" href="#stamp1" />
+            <use transform="translate(-2 0) rotate(-40) scale(0.6670023922763786)" href="#stamp1" />
+            <use transform="translate(-1 0) rotate(-21.06) scale(0.699010420159757)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(1.4) scale(0.6699849126239732)" href="#stamp1" />
+            <use transform="translate(1 0) rotate(18.22) scale(0.8186673604042085)" href="#stamp1" />
+            <use transform="translate(2 0) rotate(40.75) scale(0.6845590044563713)" href="#stamp1" />
+            <use transform="translate(3 0) rotate(54.88) scale(0.7543977646912985)" href="#stamp1" />
+            <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+          </g>
+          <g transform="translate(357.31 19.98) rotate(6) scale(0.328)" opacity="0.67">
+            <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ededed" />
+          </g>
+          <circle cx="516.87" cy="188.41" r="1.53" fill="#ededed" opacity="0.7" />
+          <circle cx="370.66" cy="341.06" r="1.87" fill="#ededed" opacity="0.41" />
+          <circle cx="329.46" cy="440.97" r="1.75" fill="#ededed" opacity="0.36" />
+          <circle cx="546.11" cy="111.83" r="0.65" fill="#ededed" opacity="0.82" />
+          <circle cx="313.86" cy="443.86" r="1.79" fill="#ededed" opacity="0.81" />
+          <circle cx="32.53" cy="306.97" r="1.61" fill="#ededed" opacity="0.78" />
+          <circle cx="81.48" cy="248.97" r="1.16" fill="#ededed" opacity="0.68" />
+          <circle cx="376.79" cy="169.44" r="1.88" fill="#ededed" opacity="0.65" />
+          <circle cx="250.8" cy="292.88" r="1.43" fill="#ededed" opacity="0.84" />
+          <circle cx="502.93" cy="95.79" r="2.07" fill="#ededed" opacity="0.74" />
+          <circle cx="19.64" cy="307.22" r="0.98" fill="#ededed" opacity="0.54" />
+          <circle cx="150.47" cy="369.25" r="1.98" fill="#ededed" opacity="0.66" />
+          <circle cx="24.54" cy="25.67" r="0.76" fill="#ededed" opacity="0.61" />
+          <circle cx="8.53" cy="460.51" r="0.63" fill="#ededed" opacity="0.67" />
+          <g transform="translate(155.19 151.92) rotate(6) scale(0.558)" opacity="0.56">
+            <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ededed" />
+          </g>
+          <circle cx="464.29" cy="288.76" r="1.56" fill="#ededed" opacity="0.66" />
+          <circle cx="541.48" cy="230.7" r="1.35" fill="#ededed" opacity="0.41" />
+          <circle cx="230.41" cy="472.93" r="1.11" fill="#ededed" opacity="0.35" />
+          <circle cx="462.41" cy="414.3" r="1.05" fill="#ededed" opacity="0.42" />
+          <circle cx="356.99" cy="211.32" r="1.51" fill="#ededed" opacity="0.44" />
+          <circle cx="150.61" cy="114.47" r="0.79" fill="#ededed" opacity="0.66" />
+          <circle cx="244.66" cy="324.97" r="0.85" fill="#ededed" opacity="0.57" />
+          <circle cx="468.99" cy="110.26" r="0.95" fill="#ededed" opacity="0.71" />
+          <circle cx="529.31" cy="7.24" r="1.49" fill="#ededed" opacity="0.86" />
+          <circle cx="350.72" cy="473.95" r="0.93" fill="#ededed" opacity="0.81" />
+          <circle cx="114.47" cy="440.67" r="0.74" fill="#ededed" opacity="0.71" />
+          <circle cx="205.82" cy="71.46" r="1.83" fill="#ededed" opacity="0.55" />
+          <circle cx="193.19" cy="27.9" r="0.94" fill="#ededed" opacity="0.84" />
+          <circle cx="532.48" cy="5.47" r="0.57" fill="#ededed" opacity="0.54" />
+          <g transform="translate(197.89 442.1) rotate(6) scale(0.266)" opacity="0.63">
+            <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ededed" />
+          </g>
+          <circle cx="494.17" cy="354.95" r="0.85" fill="#ededed" opacity="0.52" />
+          <circle cx="38.35" cy="25.85" r="0.63" fill="#ededed" opacity="0.68" />
+          <circle cx="495.38" cy="124.18" r="1.2" fill="#ededed" opacity="0.47" />
+          <circle cx="344.61" cy="182.67" r="1.46" fill="#ededed" opacity="0.87" />
+          <circle cx="277.05" cy="151.71" r="0.72" fill="#ededed" opacity="0.38" />
+          <circle cx="40.43" cy="362.66" r="1.63" fill="#ededed" opacity="0.54" />
+          <circle cx="212.76" cy="374.27" r="0.57" fill="#ededed" opacity="0.47" />
+          <circle cx="560.27" cy="339.88" r="1.22" fill="#ededed" opacity="0.43" />
+          <circle cx="110.44" cy="111.23" r="0.95" fill="#ededed" opacity="0.8" />
+          <circle cx="48.19" cy="307.99" r="0.74" fill="#ededed" opacity="0.36" />
+          <circle cx="120.05" cy="296.09" r="1.78" fill="#ededed" opacity="0.64" />
+          <circle cx="320.37" cy="185.05" r="1.63" fill="#ededed" opacity="0.44" />
+          <circle cx="233.66" cy="457.92" r="0.68" fill="#ededed" opacity="0.66" />
+          <circle cx="347.38" cy="166.95" r="1.64" fill="#ededed" opacity="0.58" />
+          <g transform="translate(488.16 105.66) rotate(6) scale(0.569)" opacity="0.27">
+            <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ededed" />
+          </g>
+          <circle cx="455.65" cy="354.87" r="1.77" fill="#ededed" opacity="0.76" />
+          <circle cx="468.1" cy="374.43" r="2.09" fill="#ededed" opacity="0.47" />
+          <circle cx="574.94" cy="408.02" r="1.1" fill="#ededed" opacity="0.29" />
+          <circle cx="135.74" cy="40.32" r="1.32" fill="#ededed" opacity="0.74" />
+          <circle cx="115.82" cy="43.49" r="1.26" fill="#ededed" opacity="0.62" />
+          <circle cx="57.42" cy="11.26" r="0.68" fill="#ededed" opacity="0.59" />
+          <circle cx="190.15" cy="409.75" r="1.8" fill="#ededed" opacity="0.32" />
+          <circle cx="279.26" cy="254.38" r="1.52" fill="#ededed" opacity="0.84" />
+          <circle cx="374.12" cy="66.83" r="0.67" fill="#ededed" opacity="0.44" />
+          <circle cx="505.03" cy="454.08" r="1.73" fill="#ededed" opacity="0.47" />
+          <circle cx="556.77" cy="140.49" r="1.79" fill="#ededed" opacity="0.37" />
+          <circle cx="156.63" cy="388.46" r="1.13" fill="#ededed" opacity="0.36" />
+          <circle cx="5.63" cy="303.95" r="0.95" fill="#ededed" opacity="0.55" />
+          <circle cx="566.71" cy="157.56" r="0.78" fill="#ededed" opacity="0.31" />
+          <g transform="translate(466.93 109.67) rotate(6) scale(0.546)" opacity="0.34">
+            <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ededed" />
+          </g>
+          <circle cx="302.02" cy="415.27" r="1.26" fill="#ededed" opacity="0.75" />
+          <circle cx="503.97" cy="105.02" r="1.56" fill="#ededed" opacity="0.56" />
+          <circle cx="391.08" cy="398.79" r="1.24" fill="#ededed" opacity="0.68" />
+          <circle cx="181.95" cy="303.7" r="0.75" fill="#ededed" opacity="0.83" />
+          <circle cx="122.49" cy="148.17" r="1.28" fill="#ededed" opacity="0.37" />
+          <circle cx="245.58" cy="83.94" r="1.19" fill="#ededed" opacity="0.69" />
+          <circle cx="569.1" cy="237.67" r="1.98" fill="#ededed" opacity="0.51" />
+          <circle cx="88.24" cy="447.28" r="0.98" fill="#ededed" opacity="0.31" />
+          <circle cx="333.82" cy="109.09" r="1.73" fill="#ededed" opacity="0.44" />
+          <circle cx="481.27" cy="272.85" r="0.86" fill="#ededed" opacity="0.85" />
+          <circle cx="114.38" cy="243.12" r="1.61" fill="#ededed" opacity="0.77" />
+          <circle cx="571.39" cy="392.75" r="1.33" fill="#ededed" opacity="0.49" />
+          <circle cx="34.11" cy="176.23" r="1.25" fill="#ededed" opacity="0.54" />
+          <circle cx="384.71" cy="158.27" r="1.34" fill="#ededed" opacity="0.49" />
+          <g transform="translate(588.87 340) rotate(6) scale(0.517)" opacity="0.51">
+            <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ededed" />
+          </g>
+          <circle cx="362.12" cy="18.75" r="0.91" fill="#ededed" opacity="0.86" />
+          <circle cx="595.2" cy="83.43" r="1.25" fill="#ededed" opacity="0.8" />
+          <circle cx="278.41" cy="235.59" r="1.11" fill="#ededed" opacity="0.5" />
+          <circle cx="385.83" cy="169.75" r="0.6" fill="#ededed" opacity="0.53" />
+          <circle cx="50.71" cy="87.33" r="1.28" fill="#ededed" opacity="0.73" />
+          <circle cx="536.96" cy="371.04" r="0.88" fill="#ededed" opacity="0.49" />
+          <circle cx="434.16" cy="194.15" r="0.76" fill="#ededed" opacity="0.36" />
+          <circle cx="278.75" cy="266.54" r="1.87" fill="#ededed" opacity="0.34" />
+          <circle cx="198.74" cy="161.33" r="0.53" fill="#ededed" opacity="0.54" />
+          <circle cx="365.82" cy="375.64" r="1" fill="#ededed" opacity="0.79" />
+          <circle cx="592.97" cy="298.85" r="1.56" fill="#ededed" opacity="0.62" />
+          <circle cx="212.93" cy="272.08" r="0.51" fill="#ededed" opacity="0.32" />
+          <circle cx="68.61" cy="444.01" r="0.85" fill="#ededed" opacity="0.47" />
+          <circle cx="98.37" cy="365.71" r="1.39" fill="#ededed" opacity="0.74" />
+          <g transform="translate(281.58 154.16) rotate(6) scale(0.741)" opacity="0.53">
+            <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#ededed" />
+          </g>
+          <circle cx="440.36" cy="292.72" r="0.56" fill="#ededed" opacity="0.38" />
+          <circle cx="165.16" cy="6.98" r="1.28" fill="#ededed" opacity="0.82" />
+          <circle cx="512.69" cy="125.64" r="1.78" fill="#ededed" opacity="0.6" />
+          <circle cx="241.28" cy="443.07" r="2.04" fill="#ededed" opacity="0.55" />
+          <circle cx="540.24" cy="117.2" r="1.91" fill="#ededed" opacity="0.74" />
+          <circle cx="245.1" cy="327.32" r="0.53" fill="#ededed" opacity="0.82" />
+          <circle cx="195.17" cy="447.17" r="1.71" fill="#ededed" opacity="0.62" />
+          <circle cx="253.15" cy="291.72" r="1.17" fill="#ededed" opacity="0.28" />
+          <circle cx="205.15" cy="307.87" r="0.77" fill="#ededed" opacity="0.69" />
+          <circle cx="182.42" cy="367.76" r="1.53" fill="#ededed" opacity="0.8" />
+          <use transform="translate(328.46 448.42) rotate(-16.23)" href="#stamp14" />
+          <use transform="translate(274.46 459.52) rotate(-2.59)" href="#stamp14" />
+          <use transform="translate(220.46 449.29) rotate(22.52)" href="#stamp14" />
+          <use transform="translate(166.46 420.47) rotate(29.67)" href="#stamp14" />
+          <use transform="translate(112.46 396.79) rotate(13.75)" href="#stamp14" />
+          <use transform="translate(58.46 396.17) rotate(-10.94)" href="#stamp14" />
+          <use transform="translate(4.46 410.51) rotate(-14.05)" href="#stamp14" />
+          <g transform="translate(410 276) rotate(-34) scale(1.1)">
+            <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#000000" stroke-width="35" />
+            <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#4d4d4d" stroke-width="29" />
+            <path d="M-130.4 -34.94A135 135 0 0 1 130.4 -34.94" fill="none" stroke="#4d4d4d" stroke-width="14" />
+            <path d="M-135.23 -36.23A140 140 0 0 1 135.23 -36.23" fill="none" stroke="#b7b7b7" stroke-width="2.6" />
+            <path d="M-115.91 -31.06A120 120 0 0 1 115.91 -31.06" fill="none" stroke="#000000" stroke-width="3" />
+            <use transform="translate(0 0) rotate(-64)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(-48)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(-32)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(-16)" href="#stamp16" />
+            <use transform="translate(0 0)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(16)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(32)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(48)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(64)" href="#stamp16" />
+            <g transform="translate(0 0) rotate(180)">
+              <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#000000" stroke-width="35" />
+              <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#4d4d4d" stroke-width="29" />
+              <path d="M-130.4 -34.94A135 135 0 0 1 130.4 -34.94" fill="none" stroke="#4d4d4d" stroke-width="14" />
+              <path d="M-135.23 -36.23A140 140 0 0 1 135.23 -36.23" fill="none" stroke="#b7b7b7" stroke-width="2.6" />
+              <path d="M-115.91 -31.06A120 120 0 0 1 115.91 -31.06" fill="none" stroke="#000000" stroke-width="3" />
+              <use transform="translate(0 0) rotate(-64)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(-48)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(-32)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(-16)" href="#stamp16" />
+              <use transform="translate(0 0)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(16)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(32)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(48)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(64)" href="#stamp16" />
+            </g>
+            <rect x="-145" y="-48" width="34" height="96" rx="8" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <rect x="-144" y="-43.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 -42L-117 -42" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="-144" y="-35.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 -34L-117 -34" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="-144" y="30.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 32L-117 32" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="-144" y="38.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 40L-117 40" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <circle cx="-128" cy="0" r="24" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <circle cx="-128" cy="0" r="19" fill="#838383" stroke="#000000" stroke-width="2" />
+            <circle cx="-128" cy="0" r="15" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <path d="M-117.04 0.96 -123.35 9.97 -134.31 9.01 -138.96 -0.96 -132.65 -9.97 -121.69 -9.01Z" fill="#000000" />
+            <path d="M-133 -2L-123 2" fill="none" stroke="#838383" stroke-width="2" />
+            <rect x="111" y="-48" width="34" height="96" rx="8" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <rect x="112" y="-43.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 -42L139 -42" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="112" y="-35.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 -34L139 -34" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="112" y="30.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 32L139 32" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="112" y="38.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 40L139 40" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <circle cx="128" cy="0" r="24" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <circle cx="128" cy="0" r="19" fill="#838383" stroke="#000000" stroke-width="2" />
+            <circle cx="128" cy="0" r="15" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <path d="M138.96 0.96 132.65 9.97 121.69 9.01 117.04 -0.96 123.35 -9.97 134.31 -9.01Z" fill="#000000" />
+            <path d="M123 -2L133 2" fill="none" stroke="#838383" stroke-width="2" />
+            <g transform="translate(0 0) rotate(55)">
+              <g transform="translate(0 163)">
+                <path d="M-14-23H14L17 0A17 17 0 0 1-17 0Z M-9 0A9 9 0 1 1 9 0A9 9 0 1 1-9 0Z" fill-rule="evenodd" fill="#6b6b6b" stroke="#000000" stroke-width="2.8" />
+                <path d="M14.23 3.28A14.6 14.6 0 0 1 -2.03 14.46" fill="none" stroke="#b7b7b7" stroke-width="1.65" />
+                <circle cx="0" cy="-20" r="5.5" fill="#4d4d4d" stroke="#000000" stroke-width="2" />
+                <circle cx="-2" cy="-22" r="1.8" fill="#ededed" />
+              </g>
+            </g>
+          </g>
+          <use transform="translate(301.46 455.68) rotate(-12.66)" href="#stamp19" />
+          <use transform="translate(247.46 457.6) rotate(10.86)" href="#stamp19" />
+          <use transform="translate(193.46 435.96) rotate(29.02)" href="#stamp19" />
+          <use transform="translate(139.46 406.38) rotate(24.45)" href="#stamp19" />
+          <use transform="translate(85.46 393.44) rotate(0.25)" href="#stamp19" />
+          <use transform="translate(31.46 402.94) rotate(-16.06)" href="#stamp19" />
+          <use transform="translate(-22.54 415.36) rotate(-5.26)" href="#stamp19" />
+          <use transform="translate(328.46 448.42) rotate(-16.23)" href="#stamp20" />
+          <use transform="translate(274.46 459.52) rotate(-2.59)" href="#stamp20" />
+          <use transform="translate(220.46 449.29) rotate(22.52)" href="#stamp20" />
+          <use transform="translate(166.46 420.47) rotate(29.67)" href="#stamp20" />
+          <use transform="translate(112.46 396.79) rotate(13.75)" href="#stamp20" />
+          <use transform="translate(58.46 396.17) rotate(-10.94)" href="#stamp20" />
+          <use transform="translate(4.46 410.51) rotate(-14.05)" href="#stamp20" />
+          <g transform="translate(410 276)">
+            <circle cx="0" cy="0" r="80" fill="#4c4c4c" stroke="#000000" stroke-width="3.4" />
+            <circle cx="0" cy="0" r="75" fill="none" stroke="#b7b7b7" stroke-width="1.55" />
+            <path d="M66.72 24.28A71 71 0 0 1 -53.58 46.58" fill="none" stroke="#838383" stroke-width="3" />
+            <path d="M-68 8Q-64-46-26-58Q-5-67 27-58Q-39-46-68 8Z" fill="#ededed" opacity="0.8" />
+            <path d="M-68 18Q-53 51 6 49Q55 47 65-8Q68 57 15 64Q-44 72-68 18Z" fill="#838383" opacity="0.64" />
+            <path d="M-44 34Q-3 55 36 29Q2 64-44 34Z" fill="#b7b7b7" />
+            <path d="M-48.08 -48.08A68 68 0 0 1 1.19 -67.99" fill="none" stroke="#ededed" stroke-width="2.2" />
+            <path d="M42.16 52.07A67 67 0 0 1 -26.18 61.67" fill="none" stroke="#ededed" stroke-width="3.2" />
+            <g transform="translate(-43 -40) scale(1.8)" opacity="1">
+              <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#fafafa" />
+            </g>
+            <g transform="translate(33 18) scale(0.9)" opacity="1">
+              <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#b7b7b7" />
+            </g>
+            <circle cx="-44" cy="-17" r="4" fill="#ededed" />
+            <circle cx="-34" cy="-24" r="2" fill="#fafafa" />
+            <circle cx="43" cy="-11" r="3" fill="#b7b7b7" />
+          </g>
+          <g transform="translate(0 -4)" opacity="0.38">
+            <g filter="url(#soft5)">
+              <path d="M-30 502C161 397 322 591 635 415V860H-80Z" fill="#000000" />
+            </g>
+          </g>
+          <path d="M-30 502C161 397 322 591 635 415V860H-80Z" fill="#000000" stroke="#000000" stroke-width="1.15" />
+          <g transform="translate(0 -4)" opacity="0.38">
+            <g filter="url(#soft5)">
+              <path d="M-30 523C161 411 322 608 635 436V860H-80Z" fill="#000000" />
+            </g>
+          </g>
+          <path d="M-30 523C161 411 322 608 635 436V860H-80Z" fill="#000000" stroke="#000000" stroke-width="1.15" />
+          <g transform="translate(0 -4)" opacity="0.38">
+            <g filter="url(#soft5)">
+              <path d="M-30 548C161 430 322 631 635 459V860H-80Z" fill="#000000" />
+            </g>
+          </g>
+          <path d="M-30 548C161 430 322 631 635 459V860H-80Z" fill="#000000" stroke="#000000" stroke-width="1.7" />
+          <g clip-path="url(#clip9)">
+            <rect x="0" y="0" width="600" height="810" fill="none" opacity="0.3" />
+          </g>
+          <rect x="0" y="0" width="600" height="810" fill="none" opacity="0.31" />
+          <use transform="translate(97 541) rotate(48) scale(0.71)" href="#stamp6" />
+          <use transform="translate(154 527) rotate(36) scale(0.6)" href="#stamp6" />
+          <g transform="translate(508 529) rotate(-10) scale(0.196)">
+            <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#000000" stroke-width="35" />
+            <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#4d4d4d" stroke-width="29" />
+            <path d="M-130.4 -34.94A135 135 0 0 1 130.4 -34.94" fill="none" stroke="#4d4d4d" stroke-width="14" />
+            <path d="M-135.23 -36.23A140 140 0 0 1 135.23 -36.23" fill="none" stroke="#b7b7b7" stroke-width="2.6" />
+            <path d="M-115.91 -31.06A120 120 0 0 1 115.91 -31.06" fill="none" stroke="#000000" stroke-width="3" />
+            <use transform="translate(0 0) rotate(-64)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(-48)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(-32)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(-16)" href="#stamp16" />
+            <use transform="translate(0 0)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(16)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(32)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(48)" href="#stamp16" />
+            <use transform="translate(0 0) rotate(64)" href="#stamp16" />
+            <g transform="translate(0 0) rotate(180)">
+              <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#000000" stroke-width="35" />
+              <path d="M-125.57 -33.65A130 130 0 0 1 125.57 -33.65" fill="none" stroke="#4d4d4d" stroke-width="29" />
+              <path d="M-130.4 -34.94A135 135 0 0 1 130.4 -34.94" fill="none" stroke="#4d4d4d" stroke-width="14" />
+              <path d="M-135.23 -36.23A140 140 0 0 1 135.23 -36.23" fill="none" stroke="#b7b7b7" stroke-width="2.6" />
+              <path d="M-115.91 -31.06A120 120 0 0 1 115.91 -31.06" fill="none" stroke="#000000" stroke-width="3" />
+              <use transform="translate(0 0) rotate(-64)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(-48)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(-32)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(-16)" href="#stamp16" />
+              <use transform="translate(0 0)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(16)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(32)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(48)" href="#stamp16" />
+              <use transform="translate(0 0) rotate(64)" href="#stamp16" />
+            </g>
+            <rect x="-145" y="-48" width="34" height="96" rx="8" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <rect x="-144" y="-43.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 -42L-117 -42" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="-144" y="-35.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 -34L-117 -34" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="-144" y="30.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 32L-117 32" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="-144" y="38.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M-141 40L-117 40" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <circle cx="-128" cy="0" r="24" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <circle cx="-128" cy="0" r="19" fill="#838383" stroke="#000000" stroke-width="2" />
+            <circle cx="-128" cy="0" r="15" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <path d="M-117.04 0.96 -123.35 9.97 -134.31 9.01 -138.96 -0.96 -132.65 -9.97 -121.69 -9.01Z" fill="#000000" />
+            <path d="M-133 -2L-123 2" fill="none" stroke="#838383" stroke-width="2" />
+            <rect x="111" y="-48" width="34" height="96" rx="8" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <rect x="112" y="-43.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 -42L139 -42" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="112" y="-35.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 -34L139 -34" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="112" y="30.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 32L139 32" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <rect x="112" y="38.5" width="32" height="5" rx="2" fill="#000000" stroke="#000000" stroke-width="1" />
+            <path d="M115 40L139 40" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <circle cx="128" cy="0" r="24" fill="#6b6b6b" stroke="#000000" stroke-width="3" />
+            <circle cx="128" cy="0" r="19" fill="#838383" stroke="#000000" stroke-width="2" />
+            <circle cx="128" cy="0" r="15" fill="none" stroke="#b7b7b7" stroke-width="1.7" />
+            <path d="M138.96 0.96 132.65 9.97 121.69 9.01 117.04 -0.96 123.35 -9.97 134.31 -9.01Z" fill="#000000" />
+            <path d="M123 -2L133 2" fill="none" stroke="#838383" stroke-width="2" />
+            <g transform="translate(0 0) rotate(55)">
+              <g transform="translate(0 163)">
+                <path d="M-14-23H14L17 0A17 17 0 0 1-17 0Z M-9 0A9 9 0 1 1 9 0A9 9 0 1 1-9 0Z" fill-rule="evenodd" fill="#6b6b6b" stroke="#000000" stroke-width="2.8" />
+                <path d="M14.23 3.28A14.6 14.6 0 0 1 -2.03 14.46" fill="none" stroke="#b7b7b7" stroke-width="1.65" />
+                <circle cx="0" cy="-20" r="5.5" fill="#4d4d4d" stroke="#000000" stroke-width="2" />
+                <circle cx="-2" cy="-22" r="1.8" fill="#ededed" />
+              </g>
+            </g>
+          </g>
+          <use transform="translate(488 761) rotate(36) scale(0.41)" href="#stamp6" />
+        </g>
+      </g>
+    </mask>
+    <g id="stamp0">
+      <use transform="translate(-3 0) rotate(-54.06) scale(0.7133640320318864)" href="#stamp1" />
+      <use transform="translate(-2 0) rotate(-36.4) scale(0.7761846795827526)" href="#stamp1" />
+      <use transform="translate(-1 0) rotate(-15.78) scale(1.0091689553724164)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(0.04) scale(0.9431709981988562)" href="#stamp1" />
+      <use transform="translate(1 0) rotate(19.55) scale(0.9510779020348968)" href="#stamp1" />
+      <use transform="translate(2 0) rotate(38.73) scale(0.6278521560735149)" href="#stamp1" />
+      <use transform="translate(3 0) rotate(57.49) scale(1.0193939593048624)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+    </g>
+    <g id="stamp1">
+      <path d="M0 0Q-28-49 14-99Q17-65 0 0Z" fill="#000000" />
+      <path d="M0 0Q-11-43 14-99Q17-65 0 0Z" fill="#000000" opacity="0.33" />
+      <path d="M0-6Q-9-43 11-90" fill="none" stroke="#4d4d4d" stroke-width="0.95" opacity="0.8" />
+    </g>
+    <g id="stamp2">
+      <path d="M0 0Q-28-49 14-99Q17-65 0 0Z" fill="#2f2f2f" />
+      <path d="M0 0Q-11-43 14-99Q17-65 0 0Z" fill="#000000" opacity="0.33" />
+      <path d="M0-6Q-9-43 11-90" fill="none" stroke="#4d4d4d" stroke-width="0.95" opacity="0.8" />
+    </g>
+    <g id="stamp3">
+      <use transform="translate(-3 0) rotate(-60.67) scale(0.6024772900170847)" href="#stamp1" />
+      <use transform="translate(-2 0) rotate(-37.17) scale(0.6130529218395707)" href="#stamp1" />
+      <use transform="translate(-1 0) rotate(-19.44) scale(1.1423060510347098)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(3.06) scale(0.9876326048996965)" href="#stamp1" />
+      <use transform="translate(1 0) rotate(15.52) scale(1.0060354870491117)" href="#stamp1" />
+      <use transform="translate(2 0) rotate(37.93) scale(0.9153015638742351)" href="#stamp1" />
+      <use transform="translate(3 0) rotate(54.98) scale(0.6356027969949278)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+    </g>
+    <g id="stamp4">
+      <use transform="translate(-3 0) rotate(-56.28) scale(0.87348290174839)" href="#stamp1" />
+      <use transform="translate(-2 0) rotate(-38.43) scale(0.902868991357371)" href="#stamp1" />
+      <use transform="translate(-1 0) rotate(-19.68) scale(1.1251508366800063)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(1.01) scale(0.9047970105873047)" href="#stamp1" />
+      <use transform="translate(1 0) rotate(16.53) scale(0.7284630208160612)" href="#stamp1" />
+      <use transform="translate(2 0) rotate(42.3) scale(0.6232170127574818)" href="#stamp1" />
+      <use transform="translate(3 0) rotate(55.91) scale(0.7049012514873663)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+    </g>
+    <g id="stamp5">
+      <use transform="translate(-3 0) rotate(-54.56) scale(1.0895423268028883)" href="#stamp1" />
+      <use transform="translate(-2 0) rotate(-42.88) scale(0.9997006823898188)" href="#stamp1" />
+      <use transform="translate(-1 0) rotate(-21.45) scale(1.0417518312355742)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(2.7) scale(0.8125752807052665)" href="#stamp1" />
+      <use transform="translate(1 0) rotate(18.92) scale(0.7272240452694165)" href="#stamp1" />
+      <use transform="translate(2 0) rotate(34.45) scale(0.9976296222384828)" href="#stamp1" />
+      <use transform="translate(3 0) rotate(60.84) scale(1.0838948668083035)" href="#stamp1" />
+      <use transform="translate(0 0) rotate(26) scale(0.8)" href="#stamp2" />
+    </g>
+    <g id="stamp6">
+      <g transform="translate(-22 -7) rotate(-35)">
+        <path d="M0-12C-10-10-8 11 0 10C9 10 10-9 0-12Z" fill="#2f2f2f" />
+      </g>
+      <g transform="translate(-9 -23) rotate(-16)">
+        <path d="M0-12C-10-10-8 11 0 10C9 10 10-9 0-12Z" fill="#2f2f2f" />
+      </g>
+      <g transform="translate(9 -23) rotate(16)">
+        <path d="M0-12C-10-10-8 11 0 10C9 10 10-9 0-12Z" fill="#2f2f2f" />
+      </g>
+      <g transform="translate(22 -7) rotate(35)">
+        <path d="M0-12C-10-10-8 11 0 10C9 10 10-9 0-12Z" fill="#2f2f2f" />
+      </g>
+      <path d="M0-6C11-6 27 15 19 20Q15 26 0 22Q-20 29-21 15Q-18 5-10 0Q-8-6 0-6Z" fill="#2f2f2f" />
+    </g>
+    <g id="stamp14">
+      <path d="M-18 0Q-16-5-12-5H12Q16-5 18 0" fill="none" stroke="#000000" stroke-width="9" />
+      <path d="M-18 0Q-16-5-12-5H12Q16-5 18 0" fill="none" stroke="#000000" stroke-width="5" />
+    </g>
+    <g id="stamp16">
+      <path d="M-14-124L0-88L14-124Z" fill="#838383" stroke="#000000" stroke-width="2.6" />
+      <path d="M-12-123L0-91V-123Z" fill="#b7b7b7" />
+      <path d="M-11-122L-2-99" fill="none" stroke="#ededed" stroke-width="1.6" />
+      <path d="M-10 -122L10 -122" fill="none" stroke="#000000" stroke-width="2.5" />
+      <circle cx="0" cy="-133" r="3.7" fill="#000000" />
+      <circle cx="-0.5" cy="-134" r="2.1" fill="#b7b7b7" />
+    </g>
+    <g id="stamp19">
+      <rect x="-19" y="-9" width="38" height="18" rx="9" fill="none" stroke="#000000" stroke-width="10" />
+      <rect x="-19" y="-9" width="38" height="18" rx="9" fill="none" stroke="#737373" stroke-width="5.3" />
+      <path d="M-16-7Q-13-10-8-10H9M9 9Q18 8 19 1" fill="none" stroke="#ededed" stroke-width="1.8" />
+    </g>
+    <g id="stamp20">
+      <path d="M-18 0Q-16 5-12 5H12Q16 5 18 0" fill="none" stroke="#000000" stroke-width="9.3" />
+      <path d="M-18 0Q-16 5-12 5H12Q16 5 18 0" fill="none" stroke="#838383" stroke-width="5.4" />
+      <path d="M-12 3H12" fill="none" stroke="#ededed" stroke-width="1.6" />
+    </g>
+  </defs>
+  <g mask="url(#silver)">
+    <rect x="0" y="0" width="600" height="810" fill="#fff" />
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+Hifuu Cards
+https://www.apache.org/licenses/LICENSE-2.0
+
+The source tree includes a modified subset of Material Symbols Rounded.
+Copyright 2026 Google LLC. All Rights Reserved.
+https://developers.google.com/fonts/docs/material_symbols
+Distributed under the Apache License, Version 2.0. See LICENSE.
+
+The subset in apps/web/src/assets/material-symbols-rounded-subset.woff2
+is derived from the material-symbols npm package. The project retained the
+ligatures listed in packages/shared/src/icons.ts, fixed weight at 400,
+grade at 0 and optical size at 24, and kept the fill axis. The transformation
+is reproducible with apps/web/scripts/subset-material-symbols.py.
+
+Additional third-party notices accompany the built web and server artifacts.
+Project licensing applies to original contributions. Independently licensed
+fonts, libraries, artwork, names and user-supplied content retain their own
+terms. Hifuu Cards is an unofficial fan project.

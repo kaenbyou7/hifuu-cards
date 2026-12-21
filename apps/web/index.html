@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- biome-ignore lint/a11y/useValidLang: Vite replaces the placeholder with the default locale. -->
+<html lang="__HIFUU_LOCALE__" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#141318" />
+    <style>
+      /* ENTRY_STYLES */
+      #root:not(:empty) + .boot-status { display: none; }
+      #boot-loading {
+        display: grid;
+        justify-items: center;
+        gap: 1rem;
+      }
+      #boot-loading::before {
+        content: "";
+        grid-area: 1 / 1;
+        background: color-mix(in srgb, var(--boot-ink) 14%, transparent);
+        inline-size: min(12rem, 70vw);
+        block-size: 4px;
+        border-radius: 4px;
+      }
+      #boot-loading::after {
+        content: "";
+        grid-area: 1 / 1;
+        background: var(--md-sys-color-primary, var(--boot-ink));
+        inline-size: min(4rem, 23vw);
+        block-size: 4px;
+        border-radius: 4px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #boot-loading::after { animation: boot-travel 1050ms cubic-bezier(.4,0,.2,1) infinite alternate; }
+        @keyframes boot-travel { from { translate: -100%; } to { translate: 100%; } }
+      }
+      html:not([data-boot-failed]) #boot-error,
+      html[data-boot-failed] #boot-loading { display: none; }
+      html:not([data-boot-failed], [data-boot-slow]) #boot-retry { visibility: hidden; }
+    </style>
+    <script>
+      // Keep recovery usable when a module or the main stylesheet never arrives.
+      const bootRoot = document.documentElement;
+      const starting = () => !document.getElementById('root')?.hasChildNodes();
+      const checkBoot = (event) => {
+        const target = event.target;
+        const entry = target instanceof HTMLScriptElement && target.type === 'module';
+        const style = target instanceof HTMLLinkElement && target.rel === 'stylesheet';
+        if (entry || style || (event instanceof ErrorEvent && starting())) {
+          bootRoot.dataset.bootFailed = '';
+        }
+      };
+      window.addEventListener('error', checkBoot, true);
+      window.addEventListener('load', () => window.removeEventListener('error', checkBoot, true), { once: true });
+      setTimeout(() => {
+        if (starting()) bootRoot.dataset.bootSlow = '';
+      }, 12000);
+      /* ENTRY_THEME */
+    </script>
+    <noscript><style>#boot-loading, #boot-retry { display: none; }</style></noscript>
+    <title>__HIFUU_TITLE__</title>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/mark.svg" />
+  </head>
+  <body>
+    <m3e-theme id="app-theme" color="__HIFUU_SEED__" variant="__HIFUU_VARIANT__" scheme="dark" motion="expressive" strong-focus>
+      <div id="root"></div>
+      <output class="boot-status">
+        <noscript>__HIFUU_SCRIPT_REQUIRED__</noscript>
+        <span id="boot-loading"><span id="boot-message"></span></span>
+        <span id="boot-error"></span>
+        <button type="button" id="boot-retry"></button>
+      </output>
+      <script>
+        const host = document.getElementById('app-theme');
+        host.setAttribute('scheme', bootRoot.dataset.theme);
+        try {
+          const palettes = __HIFUU_PRESETS__;
+          const choice = localStorage.getItem('__HIFUU_PALETTE_KEY__');
+          const saved = palettes.find(({ id }) => id === choice);
+          if (saved) {
+            host.dataset.palette = saved.id;
+            host.setAttribute('color', saved.seed);
+            host.setAttribute('variant', saved.variant);
+          }
+        } catch { /* The default palette also works without storage. */ }
+        /* ENTRY_LANGUAGE */
+      </script>
+    </m3e-theme>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

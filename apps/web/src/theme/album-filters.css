@@ -1,0 +1,159 @@
+.album-refinement[open] {
+  --album-padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "heading heading" "body body" "status apply";
+  align-items: center;
+  inline-size: min(560px, calc(var(--app-pane-width) - var(--app-safe-left) - var(--app-safe-right) - 32px));
+  max-block-size: min(54rem, calc(var(--app-safe-height) - 32px));
+}
+
+.album-refinement header,
+.album-refinement footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: var(--album-padding);
+}
+.album-refinement header {
+  grid-area: heading;
+  padding-inline-start: calc(var(--album-padding) - 12px);
+  padding-block: 12px;
+}
+.album-refinement footer {
+  grid-area: status;
+  justify-content: space-between;
+  padding-block: 16px;
+  padding-inline-end: 8px;
+}
+.album-refinement .album-apply {
+  grid-area: apply;
+  margin-inline-end: var(--album-padding);
+}
+
+.album-options,
+.album-unlocked {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.album-options {
+  grid-area: body;
+  align-self: stretch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem var(--album-padding);
+  scroll-padding-block: 1rem;
+  border-block: 1px solid var(--md-sys-color-outline-variant);
+}
+.album-options > *,
+.album-members {
+  flex: none;
+  min-inline-size: 0;
+}
+.album-refinement p {
+  margin-block-start: 0.375rem;
+}
+.album-refinement [data-error="true"] {
+  color: var(--md-sys-color-error);
+}
+.album-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.album-fields > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.album-refinement p + .album-fields {
+  margin-block-start: 1rem;
+}
+.album-options :is(m3e-search-bar, m3e-form-field, m3e-selection-list) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.album-refinement m3e-search-bar {
+  margin-block-start: 0.875rem;
+  --m3e-search-bar-container-color: var(--md-sys-color-surface-container-highest);
+}
+.album-options m3e-input-chip-set {
+  padding-block-start: 1rem;
+}
+.album-members-heading {
+  min-block-size: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.album-people {
+  --m3e-segmented-list-item-container-color: var(--md-sys-color-surface-container-low);
+  --m3e-list-item-selected-label-text-color: var(--app-tonal-ink);
+  --m3e-list-item-selected-supporting-text-color: var(--app-tonal-ink);
+  margin-block-start: 0.5rem;
+}
+.album-people m3e-list-option {
+  flex: none;
+}
+.album-members:has(.album-browse[aria-expanded="true"]) .album-people {
+  max-block-size: clamp(12rem, 40dvh, 24rem);
+  overflow-y: auto;
+  scroll-padding-block: 4px;
+}
+.album-browse m3e-icon {
+  transform: rotate(90deg);
+}
+.album-browse[aria-expanded="true"] m3e-icon {
+  transform: rotate(-90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .album-browse m3e-icon {
+    transition: transform var(--md-sys-motion-spring-fast-effects);
+  }
+}
+
+@container (width < 27rem) {
+  .album-options .multi-filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (width < 22rem) {
+  .album-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (width < 20rem) {
+  .album-options .multi-filter-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (width < 600px), (height < 480px), (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+  .album-refinement[open] {
+    --album-padding: 16px;
+    --dialog-enter: translateY(24px);
+    --dialog-exit: translateY(16px);
+    grid-template-areas: "heading apply" "body body" "status status";
+    inset: 0 auto auto 0;
+    inline-size: var(--app-pane-width);
+    block-size: var(--app-pane-height);
+    padding-block: var(--app-safe-top) var(--app-safe-bottom);
+    padding-inline: var(--app-safe-left) var(--app-safe-right);
+    max-block-size: none;
+    margin: 0;
+    border-radius: 0;
+    background-color: var(--md-sys-color-surface);
+  }
+  .album-refinement header,
+  .album-refinement footer {
+    min-block-size: 56px;
+    padding-block: 4px;
+    padding-inline-end: 8px;
+  }
+  .album-refinement .album-apply {
+    margin-inline-end: 8px;
+  }
+}

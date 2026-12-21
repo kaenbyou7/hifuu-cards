@@ -1,0 +1,500 @@
+.app-content {
+  container: content / inline-size;
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding: var(--app-gutter);
+}
+
+@container workspace (height < 35rem) {
+  .app-content {
+    padding-block: 12px;
+  }
+}
+
+/* M3 Window Size Classes: Compact (<600px), Medium (600-839px), Expanded (840-1199px), Large (1200px+) */
+.app-shell {
+  container: pane / size;
+  display: flex;
+  flex-direction: column;
+  width: var(--app-pane-width);
+  max-width: 100%;
+  height: var(--app-pane-height);
+  --app-content-end-space: 16px;
+  /* One title line and one supporting line must also fit at 200% text. */
+  --app-bar-height: max(64px, calc(2.75rem + 8px));
+  padding-inline: var(--app-safe-left) var(--app-safe-right);
+}
+
+.app-connection-screen {
+  width: var(--app-pane-width);
+  max-width: 100%;
+  height: var(--app-pane-height);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  justify-content: safe center;
+  padding-block: max(40px, var(--app-safe-top)) max(40px, var(--app-safe-bottom));
+  padding-inline: max(16px, var(--app-safe-left)) max(16px, var(--app-safe-right));
+}
+
+.app-connection-screen:has(.login-actions) {
+  --login-actions-top: max(16px, var(--app-safe-top));
+  padding-block-start: calc(var(--login-actions-top) + 56px);
+  background:
+    radial-gradient(
+      ellipse 64% 78% at 30% 20%,
+      color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 55% 70% at 78% 82%,
+      color-mix(in srgb, var(--md-sys-color-tertiary) 9%, transparent),
+      transparent
+    );
+}
+
+.login-actions {
+  top: var(--login-actions-top);
+  right: max(16px, var(--app-safe-right));
+}
+
+.language-menu {
+  --menu-width: min(280px, var(--app-pane-width) - var(--app-safe-left) - var(--app-safe-right) - 24px);
+  --menu-left: calc(var(--app-safe-left) + 12px);
+  --menu-right: calc(var(--app-pane-width) - var(--app-safe-right) - var(--menu-width) - 12px);
+  --menu-floor: calc(var(--app-pane-height) - max(12px, var(--app-safe-bottom)));
+  position: fixed;
+  margin: 0;
+  inset: auto;
+  top: max(var(--trigger-y) + 4px, 8px);
+  left: clamp(var(--menu-left), var(--trigger-x) - var(--menu-width), var(--menu-right));
+  width: var(--menu-width);
+  max-block-size: min(304px, var(--menu-floor) - var(--trigger-y) - 4px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+  padding: 6px;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-level2);
+  transform-origin: top right;
+}
+
+.language-menu[data-placement="rail"] {
+  top: auto;
+  left: clamp(var(--menu-left), var(--trigger-x) + 8px, var(--menu-right));
+  bottom: calc(100dvh - min(var(--menu-floor), max(320px, var(--trigger-y))));
+  max-block-size: 304px;
+  transform-origin: bottom left;
+}
+
+.language-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 48px;
+  width: 100%;
+  padding: 8px 12px;
+  gap: 8px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  border-radius: var(--md-sys-shape-corner-medium);
+  cursor: pointer;
+}
+
+.language-menu button[aria-checked="true"] {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.language-menu button:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: -3px;
+}
+
+.language-menu button:is(:hover, :active) {
+  background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .language-menu {
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+    transition:
+      transform var(--md-sys-motion-spring-fast-spatial),
+      opacity var(--md-sys-motion-spring-fast-effects),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  .language-menu:popover-open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  @starting-style {
+    .language-menu:popover-open {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}
+
+:is(.login-panel, .gift-page, .home-layout, .rank-page, .collection-filters) {
+  overflow-wrap: anywhere;
+}
+
+.app-scroll-region {
+  container: workspace / size;
+  scroll-padding-block: calc(var(--app-safe-top) + var(--app-bar-height) + 8px) 8px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.app-scroll-region,
+.app-nav-rail,
+.home-tray-list,
+.result-history,
+.collection-dialog-body,
+.collection-record {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 34%, transparent) transparent;
+}
+
+.app-tab-panel[data-active="true"]:not([hidden]) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.app-nav-rail {
+  --rail-compact: 96px;
+  --rail-expanded: 220px;
+  --rail-padding: 20px;
+  --rail-inset: 8px;
+  --rail-content: calc(var(--rail-expanded) - 2 * var(--rail-padding));
+  width: var(--rail-compact);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding-top: var(--app-safe-top);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.app-nav-rail[data-expanded="true"] {
+  width: var(--rail-expanded);
+}
+
+.app-nav-rail m3e-nav-rail {
+  /* One scroller for navigation and preferences on short desktop screens. */
+  flex: 1 0 auto;
+  --m3e-nav-rail-compact-width: var(--rail-compact);
+  --m3e-nav-rail-expanded-width: var(--rail-expanded);
+  --m3e-nav-rail-inline-padding: var(--rail-padding);
+  --m3e-nav-rail-icon-button-inset: var(--rail-inset);
+  --m3e-nav-rail-top-space: 16px;
+  --m3e-nav-rail-bottom-space: 12px;
+}
+
+.app-nav-rail[data-expanded="true"] m3e-nav-rail {
+  --m3e-nav-item-spacing: 8px;
+}
+
+.rail-brand {
+  margin-block-end: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  width: var(--rail-content);
+  height: 40px;
+  padding-inline-start: var(--rail-inset);
+}
+
+.rail-brand m3e-shape {
+  flex-shrink: 0;
+  --m3e-shape-size: 40px;
+  --m3e-shape-container-color: var(--md-sys-color-primary-container);
+}
+
+.rail-divider,
+.rail-preferences {
+  width: 100%;
+  padding-inline: var(--rail-padding);
+  contain: inline-size;
+  overflow: hidden;
+}
+
+.rail-preferences {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-block: 12px;
+}
+
+.rail-preferences m3e-button {
+  flex-shrink: 0;
+  max-width: var(--rail-content);
+  white-space: nowrap;
+  --m3e-button-small-container-height: 40px;
+  --m3e-button-small-icon-size: 24px;
+  --m3e-button-small-leading-space: 16px;
+  --m3e-button-small-trailing-space: 16px;
+  --m3e-button-small-icon-label-space: 8px;
+  --m3e-text-button-label-text-color: var(--md-sys-color-on-surface-variant);
+  --m3e-text-button-icon-color: var(--md-sys-color-on-surface-variant);
+}
+
+.rail-preferences m3e-icon-button {
+  margin-inline-start: var(--rail-inset);
+  flex-shrink: 0;
+}
+
+/* Keep the five preferences and their hit areas in view on 720p screens. */
+@media (max-height: 760px) {
+  .app-nav-rail m3e-nav-rail {
+    --m3e-nav-rail-top-space: 8px;
+    --m3e-nav-rail-bottom-space: 8px;
+  }
+  .rail-brand {
+    margin-block-end: 4px;
+  }
+}
+
+.app-mobile-only {
+  display: flex;
+}
+
+/* Official M3E Top App Bar: tonal surface -> surface-container on scroll, no blur/border */
+.app-top-bar {
+  container-type: inline-size;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: var(--app-safe-top);
+  --m3e-app-bar-small-container-height: var(--app-bar-height);
+  --m3e-app-bar-padding-left: max(var(--app-gutter), calc((100% - 74rem) / 2 + var(--app-gutter)));
+  --m3e-app-bar-padding-right: max(var(--app-gutter), calc((100% - 74rem) / 2 + var(--app-gutter)));
+  --m3e-app-bar-small-heading-padding-left: 0px;
+}
+
+.app-nav-pending {
+  position: sticky;
+  inset-block-start: calc(var(--app-safe-top) + var(--app-bar-height));
+  z-index: 29;
+  flex: none;
+  block-size: 0;
+}
+
+.app-nav-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 24px);
+  margin: 12px auto 0;
+  padding: 4px 12px;
+  border-radius: var(--md-sys-shape-corner-large);
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-level2);
+  overflow-wrap: anywhere;
+}
+
+.app-top-bar [slot="title"] > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Keep four-character titles together at the largest text sizes. */
+@container (width < calc(240px + 3rem)) {
+  .app-top-bar .app-mobile-only {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+#mobile-settings {
+  --m3e-bottom-sheet-width: var(--app-pane-width);
+  --m3e-bottom-sheet-top-space: calc(100dvh - var(--app-pane-height) + max(28px, var(--app-safe-top)));
+  --m3e-bottom-sheet-compact-top-space: calc(100dvh - var(--app-pane-height) + max(36px, var(--app-safe-top)));
+  max-height: calc(var(--app-pane-height) - max(16px, var(--app-safe-top)));
+  --m3e-bottom-sheet-padding-inline: max(16px, var(--app-safe-left), var(--app-safe-right));
+  --m3e-segmented-list-item-container-color: var(--md-sys-color-surface-container-high);
+  left: calc(var(--app-pane-width) / 2);
+  top: auto;
+  bottom: calc(100dvh - var(--app-pane-height));
+}
+
+/* Allow the sheet to measure its contents while closed, including on first open. */
+#mobile-settings:not(:popover-open) {
+  visibility: hidden;
+  transition-property: transform, border-radius, display, overlay, visibility;
+}
+
+#mobile-settings m3e-action-list {
+  /* The sheet follows the expanding row's height, so any overshoot moves the whole drawer. */
+  --md-sys-motion-spring-fast-spatial: var(--md-sys-motion-spring-slow-effects);
+  padding-bottom: max(8px, var(--app-safe-bottom));
+}
+
+#mobile-settings m3e-selection-list {
+  /* Animate only the visible portion of the scrollable language list. */
+  max-block-size: min(18rem, calc(var(--app-safe-height) * 0.4));
+}
+
+#mobile-settings m3e-list-option {
+  /* Let wrapped language names keep their full height at large text sizes. */
+  flex: none;
+}
+
+.app-mobile-nav {
+  display: block;
+  flex: none;
+  background: var(--md-sys-color-surface-container);
+  padding-bottom: var(--app-safe-bottom);
+}
+
+.app-mobile-nav m3e-nav-bar {
+  height: var(--app-mobile-nav-height);
+  --m3e-nav-bar-height: var(--app-mobile-nav-height);
+  --m3e-nav-bar-vertical-item-width: 0px;
+}
+
+.app-mobile-nav m3e-nav-item {
+  container-type: inline-size;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  --m3e-vertical-nav-item-active-indicator-margin: 4px;
+  --m3e-nav-item-label-text-line-height: var(--app-mobile-nav-label-height);
+}
+
+/* Constrain the text to its own hit target, including when a screen has side insets. */
+.app-mobile-nav .app-nav-label {
+  display: block;
+  max-inline-size: calc(100cqi - 4px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Medium breakpoint (600dp+): switch from bottom Navigation Bar to leading Navigation Rail & 24dp layout margin */
+@media (min-width: 600px) and (min-height: 500px) {
+  m3e-theme {
+    --app-gutter: 24px;
+  }
+
+  .app-shell {
+    flex-direction: row;
+    padding-block-end: var(--app-safe-bottom);
+    --app-content-end-space: 0px;
+  }
+
+  .app-nav-rail {
+    display: flex;
+  }
+
+  .app-mobile-nav,
+  .app-mobile-only {
+    display: none;
+  }
+
+  .app-scroll-region {
+    scrollbar-gutter: stable;
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  m3e-theme {
+    --app-pane-width: env(viewport-segment-width 0 0, 100vw);
+    --app-safe-right: 0px;
+  }
+}
+
+@media (vertical-viewport-segments: 2) {
+  m3e-theme {
+    --app-pane-height: env(viewport-segment-height 0 0, 100dvh);
+    --app-safe-bottom: 0px;
+  }
+}
+
+/* Segment queries are an enhancement. Negating an unknown media feature
+   would also suppress the ordinary desktop layout in other engines. */
+@media (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+  m3e-theme {
+    --app-gutter: 16px;
+  }
+
+  .app-shell {
+    flex-direction: column;
+    padding-block-end: 0;
+    --app-content-end-space: 16px;
+  }
+
+  .app-nav-rail {
+    display: none;
+  }
+  .app-mobile-nav {
+    display: block;
+  }
+  .app-mobile-only {
+    display: flex;
+  }
+
+  .app-scroll-region {
+    scrollbar-gutter: auto;
+  }
+}
+
+/* Official <m3e-snackbar> top-layer popover UA resets & M3 4dp extra-small shape */
+m3e-snackbar {
+  --m3e-snackbar-container-shape: var(--md-sys-shape-corner-extra-small, 4px);
+  --m3e-snackbar-margin: 24px;
+  inset-block-start: auto;
+  inset-block-end: calc(100dvh - var(--app-pane-height) + max(var(--m3e-snackbar-margin), var(--app-safe-bottom)));
+  inset-inline-start: max(16px, var(--app-safe-left));
+  inset-inline-end: calc(100vw - var(--app-pane-width) + max(16px, var(--app-safe-right)));
+  margin-inline: auto;
+  background: transparent;
+  overflow: visible;
+  width: max-content;
+  min-width: min(344px, calc(var(--app-pane-width) - var(--app-safe-left) - var(--app-safe-right) - 48px));
+  max-width: min(672px, calc(var(--app-pane-width) - var(--app-safe-left) - var(--app-safe-right) - 48px));
+}
+
+@media (width < 600px), (height < 500px), (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+  m3e-snackbar {
+    width: calc(var(--app-pane-width) - var(--app-safe-left) - var(--app-safe-right) - 32px);
+    min-width: 0;
+    max-width: min(672px, calc(var(--app-pane-width) - var(--app-safe-left) - var(--app-safe-right) - 32px));
+  }
+
+  m3e-theme:has(.app-mobile-nav) > m3e-snackbar {
+    --m3e-snackbar-margin: calc(var(--app-mobile-bottom) + 12px);
+  }
+}
+
+@container content (width < 36rem) {
+  .rank-page m3e-filter-chip-set {
+    --m3e-chip-padding-start: 12px;
+    --m3e-chip-padding-end: 12px;
+  }
+}

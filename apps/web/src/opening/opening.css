@@ -1,0 +1,733 @@
+.home-layout {
+  isolation: isolate;
+  /* The scroll region ends where the navigation bar begins. */
+  --desk-space: calc(
+    100cqb -
+    var(--app-safe-top) -
+    var(--app-bar-height) -
+    var(--app-gutter) -
+    var(--app-content-end-space)
+  );
+  --paper-ground: var(--md-sys-color-surface-container-low);
+}
+.opening-ground {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  contain: strict;
+  pointer-events: none;
+  background: var(--paper-ground);
+}
+.home-layout[data-moving] > .opening-ground {
+  display: block;
+}
+.home-layout[data-moving] > :is(.opening-results, .opening-desk) {
+  background: transparent;
+}
+.opening-desk,
+.opening-results {
+  background: var(--paper-ground);
+  color: var(--md-sys-color-on-surface);
+  text-align: center;
+  min-inline-size: 0;
+  overflow: clip;
+  padding: clamp(0.875rem, 2cqi, 2rem);
+}
+.opening-desk {
+  grid-area: desk;
+  /* Give the height-querying sleeve one remainder. Intrinsic grid tracks
+     would repeatedly resize the print while measuring captions and controls. */
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 0.75rem;
+  /* Leave the compact pack heading above the desk. Wrapped labels, odds,
+     receipts and large type can grow the page instead of clipping actions. */
+  min-block-size: min(calc(var(--desk-space) - 5rem - var(--home-gap)), 43rem);
+}
+.pack-mini {
+  display: block;
+  inline-size: 2.5rem;
+  flex: none;
+  margin-inline-start: 0.1875rem;
+}
+/* Retain the open panel's geometry without showing another sleeve's odds. */
+.pack-odds[aria-busy="true"] .odds-value {
+  color: transparent;
+  border-radius: 1rem;
+  background: var(--md-sys-color-surface-container-highest);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pack-odds[aria-busy="false"] .odds-value {
+    animation: ui-arrive 170ms ease-out;
+  }
+}
+
+/* Reserve only the usable paper area. Controls take their natural height,
+   including the optional keyword field and the last draw shortcut. */
+.wrapper-space {
+  flex: 1 0 0;
+  display: grid;
+  container: sleeve / size;
+  min-block-size: calc(6rem / var(--wrapper-ratio) + 1rem);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding-block: 0.875rem 0.375rem;
+}
+.sealed-pack {
+  inline-size: min(94%, 22rem, calc(100cqb * var(--wrapper-ratio)));
+  isolation: isolate;
+}
+.sealed-pack .physical-print {
+  z-index: 1;
+}
+.pack-insert {
+  container-type: inline-size;
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.sealed-pack[data-wrap="open"] .pack-insert {
+  opacity: 1;
+}
+.sealed-pack[data-wrap="open"] .physical-print {
+  opacity: 0;
+}
+.sealed-pack[data-wrap="open"] {
+  pointer-events: none;
+}
+.pack-hint,
+.desk-controls {
+  flex: none;
+}
+.pack-hint {
+  color: var(--md-sys-color-on-surface-variant);
+  text-wrap: balance;
+}
+.desk-controls {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.opening-desk > .desk-controls {
+  container: desk / inline-size;
+}
+.opening-desk[data-phase="open"] > :is(.desk-controls, .pack-hint) {
+  opacity: 0;
+}
+.desk-controls output {
+  display: block;
+  max-inline-size: 100%;
+}
+.wish-mention {
+  max-inline-size: min(100%, 21rem);
+  overflow-wrap: anywhere;
+}
+.work-picker,
+.wish-field {
+  width: min(100%, 21rem);
+  text-align: start;
+}
+.desk-actions,
+.draw-again {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-inline-size: 100%;
+}
+@container content (min-width: 54rem) {
+  .sealed-pack {
+    inline-size: min(82%, 30.8rem, calc(100cqb * var(--wrapper-ratio)));
+  }
+  .opening-desk {
+    min-block-size: min(58rem, var(--desk-space) - var(--app-gutter));
+    gap: 1rem;
+    position: sticky;
+    top: calc(var(--app-safe-top) + 5.5rem);
+    align-self: start;
+  }
+}
+.pack-brief {
+  display: none;
+}
+@container content (max-width: 53.999rem) {
+  .home-layout:not(.home-reading) {
+    grid-template-areas: "info" "desk" "tray" "progress";
+  }
+  .pack-brief {
+    display: inline;
+  }
+  .pack-blurb {
+    display: none;
+  }
+  .desk-actions {
+    gap: 0.5rem;
+  }
+  .desk-actions m3e-button {
+    --m3e-button-medium-leading-space: 0.875rem;
+    --m3e-button-medium-trailing-space: 0.875rem;
+    --m3e-button-medium-icon-label-space: 0.375rem;
+  }
+  .home-layout .home-progress [slot="content"] {
+    padding-block: 0.625rem;
+  }
+  .home-layout .home-pack-info {
+    padding-block: 0.875rem;
+  }
+}
+@container content (max-width: 21rem) {
+  .home-layout .pack-caption {
+    flex-basis: 6rem;
+  }
+  .home-pack-info m3e-button {
+    --m3e-button-small-leading-space: 12px;
+    --m3e-button-small-trailing-space: 12px;
+  }
+  .desk-actions m3e-button {
+    --m3e-button-medium-leading-space: 0.625rem;
+    --m3e-button-medium-trailing-space: 0.625rem;
+    --m3e-button-medium-icon-label-space: 0.25rem;
+  }
+  #draw-batch m3e-icon {
+    display: none;
+  }
+  .opening-desk {
+    padding-inline: 0.625rem;
+  }
+}
+/* Keep the two pack actions side by side when a two-digit count needs the icon's space. */
+@container content (max-width: 18.5rem) {
+  #draw-single:has(+ :is(#draw-batch, m3e-split-button)) m3e-icon {
+    display: none;
+  }
+}
+@container workspace (height < 35rem) {
+  .opening-desk {
+    padding-block: 0.625rem;
+    gap: 0.5rem;
+  }
+  .wrapper-space {
+    min-block-size: calc(5rem / var(--wrapper-ratio) + 0.5rem);
+    padding-block: 0.25rem;
+  }
+  .desk-controls {
+    gap: 0.5rem;
+  }
+}
+/* Cards are stacked in the same coordinate space. The second sheet stays
+   mounted as its predecessor leaves, so it cannot blink during promotion. */
+.home-layout.home-reading {
+  display: block;
+  flex: 1;
+}
+.opening-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.results-toolbar h2 {
+  outline: none;
+}
+.draw-deck {
+  display: grid;
+  place-items: center;
+  gap: 1.25rem;
+  padding-block: 1rem;
+}
+@container workspace (height < 40rem) {
+  .opening-results[data-summary="false"] {
+    gap: 0.75rem;
+  }
+  .draw-deck {
+    padding-block: 0.25rem;
+    gap: 0.875rem;
+  }
+  .draw-deck .desk-controls {
+    gap: 0.5rem;
+  }
+}
+.deck-frame {
+  inline-size: min(92%, clamp(10rem, calc((var(--app-safe-height) - 22rem) * var(--print-ratio)), 30rem));
+  aspect-ratio: var(--print-ratio);
+}
+.draw-stack {
+  --drag: 0;
+  --handoff: 140ms;
+  --next-sheet: translate(var(--sheet-step-x), var(--sheet-step-y)) rotate(var(--sheet-angle));
+  --slide: 265ms cubic-bezier(0.23, 0.8, 0.25, 1);
+  position: relative;
+  aspect-ratio: var(--print-ratio);
+  isolation: isolate;
+}
+.dealt-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The button and flip controller remain live. A zero-size surface holds
+   off the print's ResizeObserver until landing or the first gesture. */
+.draw-stack[data-flying] .physical-print {
+  display: none;
+}
+.dealt-card[data-top="true"] {
+  z-index: 3;
+  transform: translateX(calc(var(--drag) * 100%)) rotate(calc(var(--drag) * 11deg));
+}
+.dealt-card[data-top="false"] {
+  z-index: 1;
+}
+.deck-under .still-print,
+.pack-insert .still-print {
+  filter: none;
+}
+.dealt-card[data-top="false"],
+.deck-under .still-print:not(.deck-liner),
+.draw-stack:has(.dealt-card[data-top="true"] [data-renderer]) .deck-liner > canvas {
+  transform: var(--next-sheet);
+}
+.draw-stack[data-exit="1"] .dealt-card[data-top="true"] {
+  transform: translate(143%, -12%) rotate(13deg);
+}
+.draw-stack[data-exit="-1"] .dealt-card[data-top="true"] {
+  transform: translate(-143%, -12%) rotate(-13deg);
+}
+.draw-stack:not([data-exit="0"]) .dealt-card[data-top="true"] {
+  opacity: 0;
+}
+.draw-stack:not([data-exit="0"]) .dealt-card[data-top="false"] {
+  transform: none;
+}
+/* Keep badges beside the counter, never in the wrapping instruction.
+   A new print must not shift the next tap target. */
+.draw-deck .desk-controls .draw-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.5rem;
+  min-inline-size: 0;
+}
+.draw-instruction {
+  overflow-wrap: anywhere;
+  flex-basis: 100%;
+  text-align: center;
+}
+.draw-progress > :first-child {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.draw-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.draw-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.draw-summary span,
+.draw-filters m3e-filter-chip {
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+}
+.draw-summary summary {
+  min-block-size: 48px;
+  padding-block: max(0px, (48px - 1lh) / 2);
+  cursor: pointer;
+  color: var(--md-sys-color-primary);
+}
+.draw-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+  justify-items: center;
+  align-items: start;
+  gap: 1.35rem 1rem;
+}
+.draw-tile {
+  display: flex;
+  inline-size: min(100%, 15.5rem);
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: stretch;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 0.25rem;
+  cursor: pointer;
+  border-radius: 1rem;
+}
+.draw-tile-title {
+  margin-block-start: 0.625rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  color: var(--md-sys-color-on-surface);
+}
+.draw-tile-title > span:not(.truncate) {
+  border-radius: 1rem;
+  padding-inline: 0.5rem;
+  font-size: 0.72rem;
+  flex: none;
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.draw-again {
+  padding-block: 0.5rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.draw-again:empty {
+  display: none;
+}
+@container content (max-width: 36rem) {
+  .draw-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .draw-tile:only-child {
+    grid-column: 1 / -1;
+  }
+  .results-toolbar h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+  .deck-frame {
+    inline-size: min(92%, clamp(10rem, calc((var(--app-safe-height) - 23.5rem) * var(--print-ratio)), 25rem));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Let the cards keep their own flight and timing. Only the supporting
+     controls leave as the last part of the sleeve clears the stack. */
+  .home-layout:has(.opening-desk[data-phase="open"]) > :is(.home-progress, .home-pack-info, .home-tray) {
+    opacity: 0;
+    transition: opacity 140ms 265ms ease-in;
+  }
+  .home-layout[data-moving] > :is(.home-progress, .home-pack-info, .home-tray),
+  .home-layout[data-moving] .opening-desk > *,
+  .results-toolbar,
+  .draw-summary,
+  .draw-again,
+  .draw-deck .desk-controls,
+  .draw-gallery {
+    animation: ui-arrive 205ms ease-out;
+  }
+  .draw-deck .deck-frame {
+    animation: ui-arrive 180ms ease-out;
+  }
+  .draw-deck .deck-frame[data-landing] {
+    animation: none;
+  }
+  .home-tray-check,
+  .work-picker,
+  .wish-field,
+  .desk-actions > :is(#draw-batch, m3e-split-button),
+  #draw-replay,
+  #draw-again,
+  .new-print {
+    animation: ui-arrive 165ms ease-out;
+  }
+  .opening-desk[data-phase="open"] > :is(.desk-controls, .pack-hint) {
+    transition: opacity 0.14s ease-out;
+  }
+  .sealed-pack[data-wrap="open"] .physical-print {
+    transition: opacity 0.15s 0.24s ease-in;
+  }
+  .draw-stack:not([data-exit="0"]) {
+    transition: translate var(--slide);
+  }
+  .draw-stack:not([data-exit="0"]) .stack-leaf {
+    --rise: 1;
+    transition: transform var(--slide);
+  }
+  .draw-stack:not([data-dragging]) .dealt-card {
+    transition:
+      transform var(--slide),
+      opacity 205ms 45ms ease-in;
+  }
+  .draw-tile .still-print {
+    transition: transform 0.23s ease-out;
+  }
+  .draw-tile:hover .still-print {
+    transform: translateY(-4px);
+  }
+}
+.deck-under {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  z-index: 0;
+}
+/* The second sheet occupies depth one. The remaining cuts keep the
+   exact same depth, angle and shadow they had inside the wrapper. */
+.deck-under .stack-leaf {
+  --depth-offset: 1;
+}
+.deck-liner {
+  height: 100%;
+}
+.deck-under:not([data-single]) .deck-liner::before {
+  content: "";
+  --sheet: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Register the two prints before moving the insert down a layer.
+     Sliding partially transparent artwork produces a second outline. */
+  .deck-frame[data-landing] .deck-liner > canvas {
+    transition: transform 95ms var(--handoff) ease-out;
+  }
+  .deck-frame[data-landing] .dealt-card .physical-print[data-renderer] {
+    animation: app-fade-in var(--handoff) ease-out;
+  }
+  .deck-frame[data-landing] .deck-under {
+    transition: visibility 0s var(--handoff);
+  }
+}
+/* The plain reverse covers the time before the next print arrives. In
+   the last pair it must leave with that print, or a phantom card remains. */
+.draw-stack:has(.dealt-card[data-top="true"] [data-renderer]) .deck-under[data-single],
+.draw-stack:has(.dealt-card[data-top="false"] [data-side="back"]) .deck-under[data-last-pair="true"] {
+  visibility: hidden;
+}
+.sealed-pack:not([data-wrap="open"]) .stack-leaf {
+  opacity: 0;
+  transform: none;
+}
+.sealed-pack[data-wrap="open"] .stack-leaf {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sealed-pack[data-wrap="open"] .stack-leaf {
+    transition:
+      opacity 0.09s 0.19s ease-out,
+      transform 0.21s 0.19s cubic-bezier(0.22, 0.73, 0.25, 1);
+  }
+}
+.wish-outcome {
+  color: var(--md-sys-color-primary);
+}
+.new-print {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  color: var(--md-sys-color-on-tertiary-container);
+  background: var(--md-sys-color-tertiary-container);
+  border-radius: 1rem;
+}
+
+/* Leave room for both columns when a short screen also uses enlarged text. */
+@container workspace (height < 436px) {
+  @container content (min-width: 33rem) {
+    .home-layout:not(.home-reading) {
+      grid-template-columns: minmax(0, 1.6fr) minmax(12.5rem, 1fr);
+      grid-template-areas: "desk info" "desk progress" "tray tray";
+      grid-template-rows: auto 1fr auto;
+      gap: 0.625rem;
+    }
+    .home-layout .home-pack-info {
+      padding: 0.75rem;
+    }
+    .pack-blurb {
+      display: none;
+    }
+    .pack-brief {
+      display: inline;
+    }
+    .opening-desk {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(8.25rem, 1.25fr);
+      grid-template-areas: "sleeve controls" "hint controls";
+      grid-template-rows: minmax(min-content, 1fr) auto;
+      min-block-size: calc(var(--desk-space) + 0.5rem);
+      gap: 0.375rem;
+      padding: 0.5rem;
+      align-self: start;
+      position: static;
+    }
+    .opening-desk:has(m3e-split-button),
+    .opening-desk[data-wish="true"] {
+      grid-template-columns: minmax(0, 1fr) minmax(11rem, 1.25fr);
+    }
+    .opening-desk .desk-controls {
+      grid-area: controls;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+    .pack-hint {
+      grid-area: hint;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      min-block-size: 2lh;
+    }
+    .opening-desk .desk-actions m3e-button {
+      --m3e-button-medium-leading-space: 0.75rem;
+      --m3e-button-medium-trailing-space: 0.75rem;
+    }
+    .wrapper-space {
+      grid-area: sleeve;
+      padding: 0;
+      min-block-size: 5rem;
+    }
+    .opening-results[data-summary="false"] {
+      display: grid;
+      grid-template-areas: "cards top" "cards buttons";
+      grid-template-columns: minmax(0, 0.8fr) minmax(13rem, 1.2fr);
+      align-items: center;
+      padding: 0.625rem;
+      gap: 0.5rem;
+    }
+    .opening-results[data-summary="false"] .results-toolbar {
+      grid-area: top;
+      justify-content: center;
+    }
+    .opening-results[data-summary="false"] h2 {
+      position: absolute;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+    }
+    .draw-deck {
+      display: contents;
+    }
+    .deck-frame {
+      grid-area: cards;
+      justify-self: center;
+      inline-size: min(90%, max(6.5rem, calc((var(--app-safe-height) - 12.5rem) * var(--print-ratio))));
+    }
+    .draw-deck .desk-controls {
+      grid-area: buttons;
+    }
+  }
+}
+
+/* These are simple presence and size transitions. Keep motion in the
+   compositor when possible and keep hidden controls out of the tab order. */
+.level-chest {
+  max-inline-size: 100%;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.level-chest[data-visible="false"] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .level-badge {
+    animation: level-entry var(--md-sys-motion-spring-fast-spatial) both;
+  }
+  .level-chest {
+    transition:
+      opacity var(--md-sys-motion-spring-fast-effects),
+      scale var(--md-sys-motion-spring-fast-spatial),
+      display 160ms allow-discrete;
+  }
+  .level-chest[data-visible="false"] {
+    opacity: 0;
+    scale: 0.88;
+  }
+  @starting-style {
+    .level-chest {
+      opacity: 0;
+      scale: 0.88;
+    }
+  }
+}
+@keyframes level-entry {
+  from {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tapping outside a menu dismisses it without opening the pack underneath. */
+.opening-desk:has(m3e-select[aria-expanded="true"], m3e-menu:popover-open)
+  :is(.sealed-pack, #draw-single, #draw-batch) {
+  pointer-events: none;
+}
+#batch-sizes {
+  /* Reserve the check mark before the menu measures its anchor, even at 200% type. */
+  inline-size: min(8rem, var(--app-pane-width) - var(--app-safe-left) - var(--app-safe-right) - 32px);
+}
+.desk-actions m3e-split-button {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.batch-short {
+  display: none;
+}
+/* Keep both the quantity and its menu visible when type is enlarged. */
+@container desk (width < calc(12rem + 58px)) {
+  .desk-actions #draw-batch {
+    --m3e-button-medium-leading-space: 8px;
+    --m3e-button-medium-trailing-space: 8px;
+  }
+  #draw-batch :is(.batch-label, m3e-icon) {
+    display: none;
+  }
+  #draw-batch .batch-short {
+    display: inline;
+  }
+}
+.batch-chevron {
+  transform: rotate(90deg);
+}
+.desk-actions [aria-expanded="true"] .batch-chevron {
+  transform: rotate(-90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .batch-chevron {
+    transition: transform var(--md-sys-motion-spring-fast-effects);
+  }
+}
+.letter-rule {
+  display: block;
+  margin-block-start: 0.35rem;
+}
+.letter-reveal {
+  text-align: center;
+  text-wrap: balance;
+  color: var(--md-sys-color-primary);
+}
+.snow-seal {
+  display: inline-block;
+  inline-size: 2.4em;
+  vertical-align: middle;
+  margin-inline-end: 0.625em;
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .snow-seal {
+    animation: turn-seal 640ms cubic-bezier(0.25, 0.82, 0.24, 1.18) both;
+  }
+}
+@keyframes turn-seal {
+  from {
+    transform: rotate(0);
+  }
+}

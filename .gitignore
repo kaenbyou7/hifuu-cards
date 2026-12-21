@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & test outputs
+dist/
+build/
+coverage/
+releases/
+*.tgz
+*.zip
+*.7z
+*.dump
+*.tsbuildinfo
+*.tar
+*.tar.gz
+*.tar.zst
+
+# Runtime & local data (never commit SQLite databases, avatars, or secrets)
+data/
+avatars/
+memes/
+seed_bundle*.json
+*.sqlite*
+*.db
+*.db-*
+*.db3
+*.sql.gz
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+secrets/
+*.secret
+
+# Offline pipeline intermediates & raw chat logs (private group data)
+*.csv
+*.tsv
+*.jsonl
+*.ndjson
+*.xlsx
+*.parquet
+raw/
+input/
+output/
+backup/
+backups/
+hifuu-private/
+*.bak
+pipeline/**/*.json
+.venv/
+.ruff_cache/
+*.pdf
+*.txt
+!README.txt
+!requirements-*.txt
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+.cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

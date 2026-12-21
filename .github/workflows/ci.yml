@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: '22.24.0'
+            browser: chromium
+          - node: '24.24.0'
+            browser: firefox
+          - node: '26'
+            browser: webkit
+    env:
+      HIFUU_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: |
+          npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
+          pnpm install --frozen-lockfile
+
+      - name: Verify a new installation and online backup
+        run: |
+          cold="$(mktemp -d)"
+          trap 'rm -rf -- "$cold"' EXIT
+          export NODE_ENV=test DATABASE_PATH="$cold/db.sqlite" AVATARS_DIR="$cold/assets/avatars" MEMES_DIR="$cold/assets/memes"
+          test ! -e packages/shared/dist
+          pnpm demo:export --dir "$cold/assets"
+          pnpm db:init
+          pnpm db:import --file "$cold/assets/seed_bundle.json" --check
+          pnpm db:import --file "$cold/assets/seed_bundle.json"
+          pnpm db:backup --dir "$cold/backup"
+          test -s "$cold/backup/gacha.sqlite"
+          diff -r "$AVATARS_DIR" "$cold/backup/avatars"
+          diff -r "$MEMES_DIR" "$cold/backup/memes"
+
+      - name: Check types, code style and tests
+        run: |
+          pnpm typecheck
+          test ! -e packages/shared/dist
+          pnpm lint
+          pnpm test
+          pnpm build
+      - name: Check core coverage and randomize server tests
+        if: matrix.node == '26'
+        shell: bash
+        run: |
+          pnpm test:coverage | tee "$RUNNER_TEMP/coverage.log"
+          {
+            echo '### Core module coverage'
+            echo '```'
+            sed -n '/start of coverage report/,/end of coverage report/p' "$RUNNER_TEMP/coverage.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Exercise concurrent pack, gift and salvage accounting
+        if: matrix.node == '26'
+        run: |
+          pnpm --filter @hifuu/server exec tsx test/bench/ledger.ts
+          pnpm --filter @hifuu/server exec tsx test/bench/scale.ts --stress --varied --max-pack
+      - name: Browser tests
+        run: |
+          pnpm --filter @hifuu/server exec playwright install --with-deps "$HIFUU_BROWSER"
+          pnpm --filter @hifuu/server test:browser
+
+      - name: Verify source, scripts, assets and licenses
+        if: matrix.node == '26'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libharfbuzz-bin shellcheck
+          python3 -m venv "$RUNNER_TEMP/checks"
+          source "$RUNNER_TEMP/checks/bin/activate"
+          python -m pip install -r apps/web/scripts/requirements-icons.txt 'ruff==0.17.0'
+          ruff check pipeline apps/web/scripts
+          ruff format --check pipeline apps/web/scripts
+          python -B -m unittest discover -s pipeline
+          pnpm --filter @hifuu/web icons:check
+          shellcheck deploy/*.sh apps/server/test/release/*.sh
+          HIFUU_OUTPUT_DIR="$RUNNER_TEMP/releases" pnpm release:source
+
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      IMAGE_TAG: hifuu-cards:ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Audit, build, reload and verify the production archive
+        run: |
+          npm install -g --ignore-scripts "$(node -p 'require("./package.json").packageManager')"
+          HIFUU_OUTPUT_DIR="$RUNNER_TEMP/releases" pnpm docker:build
+          pnpm install --frozen-lockfile
+          HIFUU_IMAGE="$IMAGE_TAG" bash apps/server/test/release/compose.sh "$RUNNER_TEMP"/releases/hifuu-cards-*

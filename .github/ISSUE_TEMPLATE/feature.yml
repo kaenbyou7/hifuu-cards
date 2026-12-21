@@ -1,0 +1,17 @@
+name: 提出改进
+description: 描述希望改善的游戏或制卡体验
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你在什么场景遇到了困难
+      description: 请用虚构的例子，不要包含真实记录或成员信息。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 做完后应该有什么变化
+      description: 可以描述一次具体的操作，以及怎样知道问题已经解决。
+    validations:
+      required: true

@@ -1,0 +1,284 @@
+.physical-print,
+.still-print {
+  position: relative;
+  display: block;
+  width: 100%;
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+}
+.sleeve-live,
+.sleeve-away {
+  position: absolute;
+  inset: 0;
+}
+.sleeve-away {
+  inset: 0 auto auto 50%;
+  translate: -50%;
+  container-type: inline-size;
+}
+.physical-print[data-stock="card"],
+.sleeve-live,
+.sleeve-away {
+  filter: drop-shadow(0 3px 2px rgb(11 8 20 / 0.18)) drop-shadow(1px 13px 12px rgb(11 8 20 / 0.23));
+}
+.still-print {
+  filter: drop-shadow(0 2px 2px rgb(11 8 20 / 0.2)) drop-shadow(0 5px 6px rgb(11 8 20 / 0.12));
+}
+/* The side faces use cqi relative to the print, never the results panel. */
+.physical-print,
+.still-print[data-stock="card"],
+.still-print[data-stock="spread"] {
+  container-type: inline-size;
+}
+/* Reserve the physical object, including the first frame of the loupe.
+   A dealt card already has its own printed liner during landing. */
+.still-print[data-stock="card"]:empty:not(.deck-liner),
+.study-print .physical-print:not([data-renderer]),
+.deck-frame:not([data-landing]) .dealt-card[data-top="true"] .physical-print:not([data-renderer]) {
+  border-radius: var(--print-radius);
+  background: #201c40 url("../assets/mark.svg") center / 24% auto no-repeat;
+  outline: 1px solid #ffdfaa87;
+  outline-offset: -0.375rem;
+}
+.still-print[data-stock="spread"]:empty::before,
+.still-print[data-stock="spread"]:empty::after {
+  content: "";
+  flex: 1;
+  background: #201c40 url("../assets/mark.svg") center / 24% auto no-repeat;
+  border-radius: var(--print-radius);
+}
+.physical-print[data-stock="pack"]:not([data-renderer]),
+.still-print[data-stock="pack"]:empty {
+  background:
+    url("../assets/mark.svg") center / 32% auto no-repeat,
+    linear-gradient(105deg, #22203c, #393355 42%, #1c1b32);
+  clip-path: inset(0 2% round 1.2%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .still-print[data-preview]:not(:empty),
+  .print-viewport .still-print:not(:empty) {
+    animation: print-arrive 165ms ease-out;
+  }
+  [data-pack-arrival]:has(canvas) {
+    animation: pack-arrive 440ms cubic-bezier(0.22, 0.74, 0.32, 1);
+  }
+}
+@keyframes pack-arrive {
+  0%,
+  100% {
+    transform: none;
+  }
+  34% {
+    transform: translateY(-8%) rotate(-4deg) scale(1.055);
+  }
+  72% {
+    transform: translateY(1%) rotate(0.8deg);
+  }
+}
+@keyframes print-arrive {
+  from {
+    opacity: 0.86;
+    translate: 0 1%;
+  }
+}
+.print-plane,
+.sleeve-strip,
+.sleeve-pocket,
+.sleeve-rear,
+.sleeve-liner,
+.print-reflection,
+.print-plane canvas,
+.still-print canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stack-leaf,
+.deck-liner::before {
+  --level: calc(var(--sheet) + var(--depth-offset, 0) - var(--rise, 0));
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(120deg, #312b45, #15152e 40%, #28223b 75%, #0c1226);
+  border-radius: var(--print-radius);
+  outline: 1px solid rgb(241 209 146 / 0.62);
+  outline-offset: -1px;
+  transform: translate(calc(var(--level) * var(--sheet-step-x)), calc(var(--level) * var(--sheet-step-y)))
+    rotate(calc(var(--level) * var(--sheet-angle)));
+}
+.sleeve-contents canvas {
+  border-radius: var(--print-radius);
+}
+.still-print[data-stock="spread"] {
+  --core-width: var(--pair-core-width);
+  display: flex;
+  direction: ltr;
+}
+.still-print[data-stock="spread"] canvas {
+  position: relative;
+  flex: none;
+  width: 50%;
+  outline: 1px solid rgb(246 215 159 / 0.48);
+  outline-offset: -1px;
+}
+.stack-leaf,
+.deck-liner::before,
+.physical-print[data-stock="card"] .print-plane,
+.still-print[data-stock="spread"] canvas,
+.still-print[data-stock="card"] canvas {
+  --edge: max(0.65px, calc(0.18 * var(--core-width)));
+  border-radius: var(--print-radius);
+  box-shadow:
+    calc(var(--edge) * 0.5) var(--edge) #eed8ad,
+    var(--edge) calc(var(--edge) * 1.9) #766047,
+    calc(var(--edge) * 1.25) calc(var(--edge) * 2.45) #ccae80,
+    calc(var(--edge) * 1.45) calc(var(--edge) * 3.05) #1a1525,
+    0 calc(var(--edge) * 4) calc(var(--edge) * 3.5) rgb(12 8 23 / 45%);
+}
+.print-reflection {
+  mix-blend-mode: screen;
+}
+.print-reflection[hidden] {
+  display: none;
+}
+/* Each plane uses the same camera and an explicit painter's order.
+   Keep the clip paths independent of 3D sorting on software compositors. */
+.physical-print[data-stock="card"] .print-plane {
+  transform: var(--print-view) translateZ(calc(var(--core-width) / 2));
+}
+.physical-print[data-stock="card"][data-renderer="canvas"]::before,
+.physical-print[data-stock="card"][data-renderer="canvas"]::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--cut-radius-y);
+  left: 50%;
+  width: var(--core-width);
+  margin-inline-start: calc(var(--core-width) / -2);
+  background: linear-gradient(90deg, #cfb690, #f1deb9 28%, #5c4a38 50%, #f7e2bc 80%, #bb9761);
+  transform: var(--print-view) translateX(var(--cut)) rotateY(90deg);
+  z-index: -1;
+}
+.physical-print[data-stock="card"]::before {
+  --cut: -49.88cqi;
+}
+.physical-print[data-stock="card"]::after {
+  --cut: 49.88cqi;
+}
+
+.print-plane[data-wrap] {
+  --liner: #d2d3dd;
+  --fold: #3a354a;
+}
+.print-plane[data-wrap="paper"] {
+  --liner: #f0cb94;
+  --fold: #6f4831;
+}
+.print-plane[data-wrap="glassine"] {
+  --liner: #c8dee8;
+  --fold: #526288;
+}
+.sleeve-pocket {
+  --body: var(--print-view) translateY(var(--fall));
+}
+.sleeve-rear {
+  width: auto;
+  inset-inline: 1.8%;
+  transform: var(--body) translateZ(calc(-1 * var(--pouch-depth)));
+  background:
+    linear-gradient(to bottom, transparent 10%, #090715b8 21%),
+    repeating-linear-gradient(99deg, var(--liner), #484352 22%, var(--liner) 43%);
+}
+.sleeve-pocket::before,
+.sleeve-pocket::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  width: calc(2 * var(--pouch-depth));
+  left: 50%;
+  margin-left: calc(-1 * var(--pouch-depth));
+  transform: var(--body) translateX(var(--cut)) rotateY(90deg);
+  background: linear-gradient(
+    90deg,
+    var(--liner),
+    var(--fold) 17%,
+    #0e0c1b 45%,
+    var(--fold) 65%,
+    var(--liner) 92%,
+    var(--fold)
+  );
+  clip-path: polygon(
+    0 calc(var(--seal-start) + var(--free) * 8%),
+    100% var(--seal-start),
+    100% 91%,
+    50% var(--seal-end),
+    0 92%
+  );
+}
+.sleeve-pocket::before {
+  --cut: -48.2cqi;
+  --free: var(--left-tear);
+}
+.sleeve-pocket::after {
+  --cut: 48.2cqi;
+  --free: var(--right-tear);
+}
+.sleeve-front {
+  z-index: 4;
+  transform: var(--body) translateZ(var(--pouch-depth));
+}
+.sleeve-liner {
+  z-index: 3;
+  background: linear-gradient(to right, transparent 2%, var(--liner) 2%, var(--liner) 98%, transparent 98%);
+  opacity: var(--tear);
+  transform: var(--body) translateY(calc(-.5% * var(--tear))) translateZ(calc(var(--pouch-depth) - 0.25cqi));
+}
+.sleeve-strip {
+  z-index: 5;
+  transform: var(--print-view) translateZ(var(--pouch-depth));
+  filter: drop-shadow(0 calc(0.45cqi * var(--tear)) 0 var(--liner))
+    drop-shadow(0 calc(0.8cqi * var(--tear)) calc(1cqi * var(--tear)) #10091e73);
+}
+.sleeve-contents {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: var(--print-view);
+}
+.print-gpu,
+.sleeve-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: none;
+}
+.physical-print[data-renderer="webgl2"] > .print-plane,
+.physical-print[data-renderer="webgl2"] .sleeve-live > .print-plane,
+.physical-print:not([data-renderer="webgl2"]) .print-gpu {
+  display: none;
+}
+.print-target {
+  display: block;
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 1rem;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: pointer;
+}
+.print-target:focus-visible,
+.draw-tile:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 8px;
+}
+.print-target:disabled {
+  cursor: default;
+}

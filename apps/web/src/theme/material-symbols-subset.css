@@ -1,0 +1,8 @@
+/* Ship the controls and their icon glyphs in the same stylesheet. */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../assets/material-symbols-rounded-subset.woff2?inline") format("woff2");
+}

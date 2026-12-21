@@ -1,0 +1,42 @@
+{
+  "name": "hifuu-cards",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @hifuu/shared build && pnpm --parallel --filter @hifuu/server --filter @hifuu/web dev",
+    "dev:server": "pnpm --filter @hifuu/server dev",
+    "dev:web": "pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/web dev",
+    "build": "pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/web build && pnpm --filter @hifuu/server build && node scripts/notices.mjs",
+    "demo:export": "pnpm --filter @hifuu/server exec tsx --conditions=development test/demo/export.ts",
+    "demo": "pnpm build && pnpm --filter @hifuu/server demo",
+    "start": "pnpm --filter @hifuu/server start",
+    "test": "node --test scripts/*.test.mjs && pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/shared test && pnpm --filter @hifuu/server test && pnpm --filter @hifuu/web test",
+    "test:coverage": "pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/shared test:coverage && pnpm --filter @hifuu/server test:coverage",
+    "bench:import": "pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/server build && pnpm --filter @hifuu/server exec tsx test/bench/import.ts",
+    "bench:albums": "pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/server build && pnpm --filter @hifuu/server exec tsx test/bench/albums.ts",
+    "bench:ledger": "pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/server exec tsx test/bench/ledger.ts",
+    "bench:scale": "pnpm --filter @hifuu/shared build && pnpm --filter @hifuu/server build && pnpm --filter @hifuu/server exec tsx test/bench/scale.ts",
+    "bench:browser": "pnpm build && pnpm --filter @hifuu/server exec tsx test/bench/browser.ts",
+    "bench:media": "pnpm build && pnpm --filter @hifuu/server exec tsx test/bench/media.ts",
+    "bench:prints": "pnpm build && pnpm --filter @hifuu/server exec tsx test/bench/prints.ts",
+    "test:browser": "pnpm build && pnpm --filter @hifuu/server test:browser",
+    "format": "biome format --write",
+    "lint": "biome format && node apps/web/scripts/check-localization.mjs && oxlint --deny-warnings apps packages scripts && biome lint --error-on-warnings",
+    "typecheck": "pnpm -r typecheck",
+    "db:backup": "pnpm --filter @hifuu/server db:backup",
+    "db:init": "pnpm --filter @hifuu/server db:init",
+    "db:import": "pnpm --filter @hifuu/server db:import",
+    "release:source": "bash deploy/build-release.sh --source-only",
+    "docker:build": "bash deploy/build-release.sh"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "oxlint": "^1.97.0"
+  }
+}

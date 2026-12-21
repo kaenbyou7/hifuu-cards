@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["oxc", "typescript", "unicorn", "import", "promise", "react", "jsx-a11y"],
+  "categories": { "correctness": "error", "suspicious": "error", "perf": "error" },
+  "ignorePatterns": ["**/dist/**", "**/node_modules/**", "**/build/**"],
+  "overrides": [
+    {
+      "files": ["apps/web/**"],
+      "rules": { "react/react-in-jsx-scope": "off", "import/no-unassigned-import": "off" }
+    },
+    {
+      "files": ["**/test/**"],
+      "rules": { "no-await-in-loop": "off", "oxc/no-map-spread": "off" }
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+@layer base {
+  .archive-serif {
+    font-family: var(--hifuu-typeface-serif);
+  }
+
+  .archive-display {
+    font-family: "Cormorant Garamond Variable", var(--hifuu-typeface-serif);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.th-detail-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 8px;
+}
+
+.th-detail-meta-cell {
+  min-inline-size: 0;
+  padding: 10px 12px;
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  background: var(--md-sys-color-surface-container);
+  overflow-wrap: anywhere;
+}
+
+.th-wide-field {
+  grid-column: 1 / -1;
+  text-wrap: pretty;
+}
+:where(.collection-record-quote) .archive-excerpt {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+@container record (max-width: 26rem) {
+  .quote-source .th-long-date {
+    display: block;
+  }
+  .quote-source .byline-separator {
+    display: none;
+  }
+}
+
+.th-long-date {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.th-long-date-part {
+  display: inline-block;
+  text-wrap: balance;
+  word-break: keep-all;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.th-detail-meta-cell dt {
+  font-size: 0.75rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.th-detail-meta-cell dd {
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.th-detail-bgm {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border-inline-start: 4px solid var(--md-sys-color-primary);
+}
+
+.th-detail-bgm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.th-detail-easter-egg {
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border-inline-start: 4px solid #d6931a;
+}
+
+.th-detail-quartet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@container record (min-width: 26rem) {
+  .th-detail-quartet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.th-detail-voice-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+  padding: 12px 14px;
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  background: var(--md-sys-color-surface-container);
+  border-inline-start: 3.5px solid var(--th-detail-accent, var(--md-sys-color-primary));
+  overflow-wrap: anywhere;
+}
+
+.th-detail-voice-card[data-voice="hifuu"] {
+  --th-detail-accent: #9d7bff;
+}
+
+.th-detail-voice-card[data-voice="akyuu"] {
+  --th-detail-accent: #2ea876;
+}
+
+.th-detail-voice-card[data-voice="omikuji"] {
+  --th-detail-accent: #d9433d;
+}
+
+.th-detail-voice-card[data-voice="zun"] {
+  --th-detail-accent: #d6931a;
+}
+
+.th-detail-featured-chip {
+  display: inline-flex;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--md-sys-shape-corner-small, 8px);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  font-weight: 700;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Comfortable multi-line rounded chip for reference work names (prevents pill-arc edge clipping on long titles) */
+.th-detail-work-chip {
+  display: inline-block;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: 4px 12px;
+  border-radius: var(--md-sys-shape-corner-small, 8px);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.th-detail-omikuji-stamp {
+  display: inline-block;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+  background: var(--fortune-bg, rgba(217, 67, 61, 0.22));
+  color: var(--fortune-ink, #ffb8b3);
+  border: 1px solid var(--fortune-border, rgba(255, 118, 108, 0.68));
+}
+
+/* Semantic Omikuji Fortune Seal Palette (大吉金 / 中吉朱 / 小末吉青 / 凶靛 / 大凶绯暗) */
+.th-detail-omikuji-stamp[data-fortune-tone="daikichi"] {
+  --fortune-bg: rgba(245, 184, 46, 0.24);
+  --fortune-ink: #ffe082;
+  --fortune-border: rgba(255, 208, 86, 0.78);
+}
+
+.th-detail-omikuji-stamp[data-fortune-tone="kichi"] {
+  --fortune-bg: rgba(226, 78, 66, 0.24);
+  --fortune-ink: #ffaca4;
+  --fortune-border: rgba(255, 128, 116, 0.72);
+}
+
+.th-detail-omikuji-stamp[data-fortune-tone="shokichi"] {
+  --fortune-bg: rgba(46, 178, 128, 0.22);
+  --fortune-ink: #8ef0c8;
+  --fortune-border: rgba(112, 230, 182, 0.66);
+}
+
+.th-detail-omikuji-stamp[data-fortune-tone="kyo"] {
+  --fortune-bg: rgba(124, 114, 224, 0.24);
+  --fortune-ink: #c6c0ff;
+  --fortune-border: rgba(164, 156, 255, 0.66);
+}
+
+.th-detail-omikuji-stamp[data-fortune-tone="daikyo"] {
+  --fortune-bg: rgba(136, 14, 58, 0.44);
+  --fortune-ink: #ff8fb8;
+  --fortune-border: rgba(244, 72, 132, 0.8);
+}
+
+[data-theme="light"] .th-detail-omikuji-stamp[data-fortune-tone="daikichi"] {
+  --fortune-bg: #fff3cc;
+  --fortune-ink: #8c5200;
+  --fortune-border: rgba(186, 118, 0, 0.52);
+}
+
+[data-theme="light"] .th-detail-omikuji-stamp[data-fortune-tone="kichi"] {
+  --fortune-bg: #ffe8e6;
+  --fortune-ink: #b71c1c;
+  --fortune-border: rgba(183, 28, 28, 0.5);
+}
+
+[data-theme="light"] .th-detail-omikuji-stamp[data-fortune-tone="shokichi"] {
+  --fortune-bg: #e2f7ee;
+  --fortune-ink: #0c6b4a;
+  --fortune-border: rgba(15, 122, 83, 0.46);
+}
+
+[data-theme="light"] .th-detail-omikuji-stamp[data-fortune-tone="kyo"] {
+  --fortune-bg: #ece9ff;
+  --fortune-ink: #43329c;
+  --fortune-border: rgba(78, 60, 176, 0.46);
+}
+
+[data-theme="light"] .th-detail-omikuji-stamp[data-fortune-tone="daikyo"] {
+  --fortune-bg: #3b1024;
+  --fortune-ink: #ffd4e5;
+  --fortune-border: rgba(146, 24, 72, 0.72);
+}
+
+.th-detail-chronicle {
+  padding: 14px 16px;
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  background: var(--md-sys-color-surface-container);
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+
+.archive-avatar {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+}
+@container reader (min-height: 360px) {
+  :is(.archive-dialogue, .archive-list) .page-controls {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+  .archive-list:has(.page-controls) .collection-record-tags button {
+    scroll-margin-block-start: 3.5rem;
+  }
+}
+.archive-excerpt {
+  overflow: clip;
+  white-space: pre-wrap;
+}
+.collection-related button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) fit-content(36%) auto;
+  gap: 0.5rem;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.375rem;
+  text-align: start;
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  cursor: pointer;
+}
+.collection-record-tags li:has(button) {
+  padding: 0;
+}
+.collection-record-tags button {
+  --m3e-icon-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+  text-align: start;
+  min-block-size: max(48px, 3rem);
+  padding: 0.25rem 0.75rem;
+}
+.collection-related button:is(:hover, :focus-visible) {
+  background: var(--md-sys-color-surface-container);
+}
+.collection-record-tags button m3e-icon {
+  flex: none;
+}
+.collection-record-tags button:is(:hover, :focus-visible),
+.archive-expand:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collection-record img[data-ready] {
+    transition: opacity 155ms ease-out;
+  }
+  .collection-record img[data-ready="false"] {
+    opacity: 0;
+  }
+  .collection-related button {
+    transition: background-color var(--md-sys-motion-spring-fast-effects);
+  }
+}

@@ -1,0 +1,30 @@
+name: 报告问题
+description: 用合成内容说明实际发生的事情
+body:
+  - type: markdown
+    attributes:
+      value: |
+        公开内容请使用演示库或自制虚构数据。安全问题请按 SECURITY.md 私下报告。
+        请勿贴出邀请链接、赠卡码、群聊、个人图片、Cookie、存档或完整日志。
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 从打开页面开始。注明操作节奏、是否刷新、断线或切换过标签。
+      placeholder: 在本机演示的图鉴里……
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望看到什么，实际看到了什么
+      description: 如果偶尔发生，可补充大约几次出现一次。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 请列出版本或提交号、启动方式。界面问题可补充浏览器版本、屏幕和输入方式。性能问题可补充数据规模。
+    validations:
+      required: true

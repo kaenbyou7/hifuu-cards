@@ -1,0 +1,144 @@
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "progress" "info" "desk" "tray";
+  align-items: start;
+  --home-gap: clamp(12px, 2cqi, 24px);
+  gap: var(--home-gap);
+}
+
+.home-progress {
+  grid-area: progress;
+}
+.experience-progress {
+  width: 100%;
+  --m3e-linear-progress-indicator-thickness: 6px;
+  --m3e-linear-wavy-progress-indicator-amplitude: 3px;
+  --m3e-linear-wavy-progress-indicator-wavelength: 36px;
+}
+.home-player {
+  container: player / inline-size;
+}
+
+/* Keep the progress line independent of the reward button. Losing a
+   wrapped line on claim would move the whole desk at the end of the page. */
+@container player (17rem <= width < 24rem) {
+  .home-player-info {
+    display: contents;
+  }
+  .home-player-info > div {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .home-player-info > p {
+    flex-basis: 100%;
+    order: 1;
+    margin-block-start: 0;
+  }
+}
+
+@container player (width < 17rem) {
+  .home-player-info {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
+.home-pack-info {
+  grid-area: info;
+}
+.home-tray {
+  grid-area: tray;
+}
+
+.home-odds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr));
+  gap: 8px 4px;
+}
+
+.home-odds-grid > div {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@container (width < 5.5rem) {
+  .home-odds-grid dt > span {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.home-tray-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(13.5rem, 100%), 76%);
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  padding: 4px;
+}
+
+@container content (min-width: 32rem) {
+  .home-tray-list {
+    grid-auto-columns: minmax(13.5rem, 42%);
+  }
+}
+
+/* When the selected sleeve is empty, make every alternative reachable with
+   one scrolling direction. Keep the normal compact tray while playing. */
+@container content (max-width: 53.999rem) {
+  .home-layout:has(#browse-packs) .home-tray-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+    scroll-snap-type: none;
+  }
+}
+
+.home-tray-list > button {
+  scroll-snap-align: start;
+}
+
+.app-pack-choice {
+  min-height: 4.125rem;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface-container);
+  --m3e-state-layer-hover-color: var(--md-sys-color-on-surface);
+  --m3e-state-layer-focus-color: var(--md-sys-color-on-surface);
+  --m3e-ripple-color: var(--md-sys-color-on-surface);
+}
+
+.app-pack-choice[aria-pressed="true"] {
+  --selection-tint: color-mix(in oklab, var(--md-sys-color-primary-container) 60%, var(--md-sys-color-primary));
+  background-color: color-mix(in oklab, var(--selection-tint) 50%, var(--md-sys-color-surface-container));
+}
+
+.home-tray-check {
+  display: none;
+  --m3e-icon-size: 1.25rem;
+}
+
+.app-pack-choice[aria-pressed="true"] .home-tray-check {
+  display: flex;
+}
+
+@container content (min-width: 54rem) {
+  .home-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(21rem, 0.88fr);
+    grid-template-areas: "desk progress" "desk info" "desk tray";
+    grid-template-rows: auto auto minmax(13rem, 1fr);
+  }
+
+  .home-tray-list {
+    grid-auto-flow: row;
+    grid-auto-columns: minmax(0, 1fr);
+    max-block-size: clamp(13rem, calc(var(--app-safe-height) - 28rem), 34rem);
+    overflow-y: auto;
+    scroll-snap-type: none;
+  }
+}

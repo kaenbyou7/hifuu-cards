@@ -1,0 +1,35 @@
+:root {
+  /* Easy (E) — 竹林翡翠 */
+  --rarity-e-accent: #7ce8b7;
+  --rarity-e-on-accent: #07291b;
+
+  /* Normal (N) — 星海靛蓝 */
+  --rarity-n-accent: #8cc8ff;
+  --rarity-n-on-accent: #061c3d;
+
+  /* Hard (H) — 博丽绯金 */
+  --rarity-h-accent: #ffcf6e;
+  --rarity-h-badge-bg: linear-gradient(135deg, #ff7a6b 0%, #ffad5c 52%, #ffe08a 100%);
+  --rarity-h-on-accent: #2d0b06;
+
+  /* Lunatic (L) — 境界幻紫 */
+  --rarity-l-accent: #efb0ff;
+  --rarity-l-badge-bg: linear-gradient(135deg, #9af0ff 0%, #dca8ff 46%, #ff9ed6 76%, #ffe39c 100%);
+  --rarity-l-on-accent: #1d092e;
+}
+
+[data-theme="light"] {
+  --rarity-e-accent: #0f7a53;
+  --rarity-e-on-accent: #ffffff;
+
+  --rarity-n-accent: #1c57b8;
+  --rarity-n-on-accent: #ffffff;
+
+  --rarity-h-accent: #b3261e;
+  --rarity-h-badge-bg: linear-gradient(135deg, #b82520 0%, #c85a10 55%, #b57b00 100%);
+  --rarity-h-on-accent: #ffffff;
+
+  --rarity-l-accent: #7a24a8;
+  --rarity-l-badge-bg: linear-gradient(135deg, #106a8c 0%, #682db8 52%, #a82274 100%);
+  --rarity-l-on-accent: #ffffff;
+}

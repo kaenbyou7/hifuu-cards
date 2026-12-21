@@ -1,0 +1,124 @@
+.gift-view {
+  display: flex;
+  text-align: start;
+  align-items: center;
+  gap: 1rem;
+  inline-size: 100%;
+  padding: 1rem;
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  cursor: pointer;
+}
+.gift-view > span:first-child {
+  inline-size: min(28%, 7rem);
+  flex: none;
+}
+.gift-view .m3-label-large {
+  color: var(--md-sys-color-primary);
+}
+.gift-page {
+  --m3e-button-extra-small-container-height: max(32px, 1.75rem);
+}
+
+.gift-picker-trigger,
+.gift-picker-options button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  inline-size: 100%;
+  min-block-size: 56px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  border-radius: var(--md-sys-shape-corner-small);
+  cursor: pointer;
+  color: var(--md-sys-color-on-surface);
+}
+.gift-picker-trigger {
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+.gift-picker-trigger:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.gift-option-detail,
+.gift-picker-trigger .m3-label-medium,
+.gift-picker > p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.gift-picker-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.gift-picker-dialog[open][data-searchable] {
+  block-size: min(40rem, 84dvh);
+}
+.gift-picker-dialog header {
+  flex: none;
+}
+/* Reserve the controls before measuring the scrollport for the selected item. */
+.gift-picker-dialog m3e-search-bar {
+  flex: none;
+  inline-size: 100%;
+  min-block-size: var(--m3e-search-bar-container-height, 56px);
+}
+.gift-picker-options {
+  flex: 1 1 auto;
+  min-block-size: 56px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.gift-picker-options button[aria-current] .gift-option-detail {
+  color: inherit;
+}
+.gift-picker-options button[aria-current] {
+  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+.gift-picker :is(.gift-picker-trigger, li button):focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+}
+.gift-picker :is(.gift-picker-trigger, li button):active:not(:disabled) {
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 10%, transparent);
+}
+@media (hover: hover) {
+  .gift-picker :is(.gift-picker-trigger, li button):hover:not(:disabled) {
+    box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gift-picker-trigger,
+  .gift-picker-options button {
+    transition:
+      background-color var(--md-sys-motion-spring-fast-effects),
+      box-shadow var(--md-sys-motion-spring-fast-effects);
+  }
+}
+@media (width < 600px), (height < 480px), (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+  .gift-picker-dialog[open],
+  .gift-picker-dialog[open][data-searchable] {
+    inline-size: var(--app-pane-width);
+    block-size: var(--app-pane-height);
+    inset: 0 auto auto 0;
+    max-block-size: none;
+    margin: 0;
+    padding-block: max(8px, var(--app-safe-top)) max(8px, var(--app-safe-bottom));
+    padding-inline: max(12px, var(--app-safe-left)) max(12px, var(--app-safe-right));
+    border-radius: 0;
+    gap: 8px;
+    --dialog-enter: translateY(24px);
+    --dialog-exit: translateY(16px);
+  }
+  .gift-picker-options {
+    flex: 1 0 56px;
+  }
+  .gift-picker-dialog[open] {
+    container-type: normal;
+  }
+}
